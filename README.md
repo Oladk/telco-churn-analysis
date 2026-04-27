@@ -17,7 +17,7 @@ a retention budget in front of a Director.
 | Finding | Detail | Business implication |
 |---|---|---|
 | Contract type dominates | Month-to-month customers churn at 42% vs 3% for 2-year contracts | Converting MTM → annual is itself a retention intervention |
-| The fiber optic paradox | Premium internet customers churn at 41.9% — highest of any segment | High-value customers have high expectations; proactive support is non-negotiable |
+| The fiber optic paradox | Premium internet customers churn at 41.9% : highest of any segment | High-value customers have high expectations; proactive support is non-negotiable |
 | Streaming-only customers | 62% churn rate, higher than customers with zero add-ons | Entertainment without structural dependency = false retention |
 | Maximum risk segment | MTM + Fiber + no support add-ons + electronic check + tenure ≤12m = **74.5% churn** | Actionable without ML, these customers can be called tomorrow |
 | Best engineered feature | `charge_per_tenure` (monthly cost ÷ relationship duration) ranked #2 in SHAP | Customers who pay a lot before feeling the value are the most volatile |
@@ -26,8 +26,8 @@ a retention budget in front of a Director.
 
 | Model | AUC-ROC | Recall (churners) | Threshold |
 |---|---|---|---|
-| Dummy baseline | 0.500 | 0% | — |
-| Logistic Regression | ~0.84 | — | 0.50 |
+| Dummy baseline | 0.500 | 0% | - |
+| Logistic Regression | ~0.84 | - | 0.50 |
 | **XGBoost + SMOTE** | **~0.86** | **93%** | **optimized (F2)** |
 
 **Why 93% recall and not higher precision?**  
