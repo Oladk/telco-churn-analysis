@@ -107,7 +107,7 @@ telco-churn-analysis/
 
 ### Phase 4 : Modeling
 
-- Class imbalance handled via SMOTE (applied to train set only — never test)
+- Class imbalance handled via SMOTE (applied to train set only, never test)
 - Threshold optimized via F2-score to reflect asymmetric retention costs
 - SHAP explainability: every prediction traceable to individual feature contributions
 - Alert prioritization: predictions ranked by `churn_probability × monthly_charges`
