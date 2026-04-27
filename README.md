@@ -37,6 +37,7 @@ because the asymmetry in costs justifies accepting false positives to avoid fals
 
 ## Project architecture
 
+```
 telco-churn-analysis/
 │
 ├── data/
@@ -81,6 +82,7 @@ telco-churn-analysis/
 ├── reports/                         # Power BI dashboard assets
 ├── requirements.txt
 └── README.md
+```
 
 ## Five-phase methodology
 
