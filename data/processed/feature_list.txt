@@ -1,0 +1,33 @@
+gender
+SeniorCitizen
+Partner
+Dependents
+tenure
+PhoneService
+MultipleLines
+OnlineSecurity
+OnlineBackup
+DeviceProtection
+TechSupport
+StreamingTV
+StreamingMovies
+PaperlessBilling
+MonthlyCharges
+addon_count
+sticky_count
+entertainment_count
+has_any_sticky
+is_streaming_only
+charge_per_tenure
+is_new_customer
+is_high_value
+is_high_value_at_risk
+auto_payment
+risk_score
+contract_Month-to-month
+contract_One year
+internet_DSL
+internet_Fiber optic
+payment_Credit card (automatic)
+payment_Electronic check
+payment_Mailed check
