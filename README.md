@@ -7,7 +7,7 @@
 | Case | The question | Delivered |
 |---|---|---|
 | [1. Who leaves, and where to act first](case_01_who_leaves/) | A marketing director with 26.5% churn: which groups get the retention budget? | [Note for the director](case_01_who_leaves/note_one_page.md) with the why behind each finding, tables with confidence intervals, [Power BI page](case_01_who_leaves/dashboard/) |
-| 2. Who to call first | A CRM team that can call 500 customers a month | In preparation |
+| [2. Who to call first](case_02_who_to_call_first/) | A CRM team that can call 500 customers a month: which 500? | [Note for the CRM lead](case_02_who_to_call_first/note_one_page.md), [call list](case_02_who_to_call_first/tables/call_list_500.csv) with the reasons behind each score, [guide for the agents](case_02_who_to_call_first/how_to_read_the_score.md) |
 | 3. What an action changes | Did the retention offer reduce churn? | In preparation |
 
 *Short on time? The [note of case 1](case_01_who_leaves/note_one_page.md) takes three minutes.*
@@ -50,7 +50,7 @@ These two amounts are assumptions, not data from the operator.
 - 0.11 sits at the lower edge of the thresholds searched (0.10 to 0.89).
 - A threshold of 0.11 flags many customers; a real team would set it from its call capacity.
 
-These three points are fixed in case 2 of the planned retention series (separate validation set, threshold set by call capacity, logistic regression saved as the reference).
+These three points are fixed in [case 2](case_02_who_to_call_first/) of the retention series (separate validation set, threshold set by call capacity, logistic regression saved as the reference).
 
 ## Project architecture
 

@@ -1,0 +1,501 @@
+call_order,customerID,risk_score,tenure,Contract,InternetService,MonthlyCharges,PaymentMethod,top_3_reasons,has_security_or_support,left_in_snapshot
+1,7216-EWTRS,0.94,1,Month-to-month,Fiber optic,100.8,Electronic check,1 month with us; internet: Fiber optic; bill 101 USD,no,yes
+2,5419-JPRRN,0.94,1,Month-to-month,Fiber optic,101.45,Electronic check,1 month with us; bill 101 USD; internet: Fiber optic,no,yes
+3,8149-RSOUN,0.93,1,Month-to-month,Fiber optic,93.85,Electronic check,1 month with us; bill 94 USD; internet: Fiber optic,no,yes
+4,0107-YHINA,0.93,1,Month-to-month,Fiber optic,99.75,Electronic check,1 month with us; bill 100 USD; internet: Fiber optic,no,yes
+5,0295-PPHDO,0.92,1,Month-to-month,Fiber optic,95.45,Electronic check,1 month with us; bill 95 USD; internet: Fiber optic,no,yes
+6,5178-LMXOP,0.92,1,Month-to-month,Fiber optic,95.1,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+7,5192-EBGOV,0.92,1,Month-to-month,Fiber optic,85.7,Electronic check,1 month with us; contract: Month-to-month; bill 86 USD,no,yes
+8,9497-QCMMS,0.92,1,Month-to-month,Fiber optic,93.55,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+9,9300-AGZNL,0.92,1,Month-to-month,Fiber optic,94.0,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+10,1069-XAIEM,0.92,1,Month-to-month,Fiber optic,85.05,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+11,4910-GMJOT,0.91,1,Month-to-month,Fiber optic,94.6,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+12,3178-FESZO,0.91,1,Month-to-month,Fiber optic,100.25,Credit card (automatic),1 month with us; bill 100 USD; internet: Fiber optic,no,yes
+13,0723-DRCLG,0.91,1,Month-to-month,Fiber optic,74.45,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+14,4826-XTSOH,0.91,1,Month-to-month,Fiber optic,86.05,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+15,4912-PIGUY,0.91,1,Month-to-month,Fiber optic,84.6,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,no
+16,3068-OMWZA,0.9,1,Month-to-month,Fiber optic,88.8,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+17,4988-IQIGL,0.9,1,Month-to-month,Fiber optic,75.35,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+18,6894-LFHLY,0.9,1,Month-to-month,Fiber optic,75.75,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+19,3988-RQIXO,0.9,1,Month-to-month,Fiber optic,91.3,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+20,6513-EECDB,0.9,1,Month-to-month,Fiber optic,73.55,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+21,1415-YFWLT,0.9,1,Month-to-month,Fiber optic,89.3,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+22,0021-IKXGC,0.9,1,Month-to-month,Fiber optic,72.1,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,no
+23,6521-YYTYI,0.9,1,Month-to-month,Fiber optic,93.3,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+24,6567-HOOPW,0.89,1,Month-to-month,Fiber optic,79.2,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+25,5240-IJOQT,0.89,1,Month-to-month,Fiber optic,74.7,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+26,9282-IZGQK,0.89,1,Month-to-month,Fiber optic,85.0,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+27,4844-JJWUY,0.89,1,Month-to-month,Fiber optic,86.0,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+28,3158-MOERK,0.89,2,Month-to-month,Fiber optic,96.0,Electronic check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+29,6230-BSUXY,0.89,1,Month-to-month,Fiber optic,85.0,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+30,8603-IJWDN,0.89,1,Month-to-month,Fiber optic,86.6,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+31,3722-WPXTK,0.89,1,Month-to-month,Fiber optic,88.35,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+32,1628-BIZYP,0.89,1,Month-to-month,Fiber optic,85.0,Electronic check,1 month with us; contract: Month-to-month; bill 85 USD,no,no
+33,4273-MBHYA,0.88,1,Month-to-month,Fiber optic,89.35,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,no
+34,8058-INTPH,0.88,1,Month-to-month,Fiber optic,79.65,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+35,5919-TMRGD,0.88,1,Month-to-month,Fiber optic,79.35,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+36,3027-ZTDHO,0.88,1,Month-to-month,Fiber optic,89.9,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+37,3551-HUAZH,0.88,1,Month-to-month,Fiber optic,74.4,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+38,9248-OJYKK,0.88,1,Month-to-month,Fiber optic,76.45,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+39,7577-SWIFR,0.88,1,Month-to-month,Fiber optic,89.25,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,no
+40,7274-RTAPZ,0.88,1,Month-to-month,Fiber optic,90.55,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+41,9725-SCPZG,0.88,1,Month-to-month,Fiber optic,90.85,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+42,1941-HOSAM,0.88,1,Month-to-month,Fiber optic,90.1,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,no
+43,8816-VXNZD,0.88,1,Month-to-month,Fiber optic,75.1,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+44,3878-AVSOQ,0.88,1,Month-to-month,Fiber optic,71.25,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,no
+45,5597-GLBUC,0.88,1,Month-to-month,Fiber optic,85.45,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+46,9300-RENDD,0.88,1,Month-to-month,Fiber optic,79.95,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+47,2254-DLXRI,0.88,1,Month-to-month,Fiber optic,79.15,Mailed check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,no
+48,0495-RVCBF,0.88,1,Month-to-month,Fiber optic,79.7,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+49,8775-LHDJH,0.88,1,Month-to-month,Fiber optic,90.6,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+50,1452-VOQCH,0.88,1,Month-to-month,Fiber optic,75.1,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,no
+51,5834-ASPWA,0.88,1,Month-to-month,Fiber optic,75.45,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+52,1455-ESIQH,0.87,1,Month-to-month,Fiber optic,89.1,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+53,0970-ETWGE,0.87,1,Month-to-month,Fiber optic,89.55,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+54,8051-HJRLT,0.87,1,Month-to-month,Fiber optic,70.55,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+55,2004-OCQXK,0.87,1,Month-to-month,Fiber optic,81.95,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+56,7180-PISOG,0.87,1,Month-to-month,Fiber optic,74.5,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+57,2202-CUYXZ,0.87,1,Month-to-month,Fiber optic,84.85,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+58,2868-MZAGQ,0.87,1,Month-to-month,Fiber optic,79.25,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+59,7024-OHCCK,0.87,2,Month-to-month,Fiber optic,93.85,Electronic check,2 months with us; bill 94 USD; internet: Fiber optic,no,yes
+60,1400-MMYXY,0.87,3,Month-to-month,Fiber optic,105.9,Electronic check,3 months with us; bill 106 USD; internet: Fiber optic,no,yes
+61,6457-USBER,0.87,1,Month-to-month,Fiber optic,80.8,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+62,7594-RQHXR,0.87,1,Month-to-month,Fiber optic,79.6,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+63,5494-HECPR,0.87,1,Month-to-month,Fiber optic,80.25,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+64,2514-GINMM,0.87,1,Month-to-month,Fiber optic,79.5,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+65,1761-AEZZR,0.87,1,Month-to-month,Fiber optic,79.55,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+66,9507-EXLTT,0.87,1,Month-to-month,Fiber optic,79.35,Bank transfer (automatic),1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+67,1833-VGRUM,0.87,1,Month-to-month,Fiber optic,74.2,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+68,2725-KXXWT,0.87,1,Month-to-month,Fiber optic,90.75,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+69,4102-OQUPX,0.87,1,Month-to-month,Fiber optic,74.4,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+70,2656-TABEH,0.87,4,Month-to-month,Fiber optic,100.2,Electronic check,4 months with us; bill 100 USD; internet: Fiber optic,no,yes
+71,7181-BQYBV,0.87,1,Month-to-month,Fiber optic,102.45,Electronic check,1 month with us; internet: Fiber optic; bill 102 USD,yes,yes
+72,7439-DKZTW,0.86,1,Month-to-month,Fiber optic,80.55,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,no
+73,8580-AECUZ,0.86,1,Month-to-month,Fiber optic,79.1,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+74,7503-ZGUZJ,0.86,1,Month-to-month,Fiber optic,84.65,Mailed check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+75,5539-TMZLF,0.86,1,Month-to-month,Fiber optic,69.75,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+76,6023-YEBUP,0.86,3,Month-to-month,Fiber optic,100.95,Electronic check,3 months with us; internet: Fiber optic; bill 101 USD,no,yes
+77,6358-LYNGM,0.86,1,Month-to-month,Fiber optic,74.9,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+78,9605-WGJVW,0.86,1,Month-to-month,Fiber optic,70.2,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,no
+79,7493-TPUWZ,0.86,1,Month-to-month,Fiber optic,79.15,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+80,2545-EBUPK,0.86,2,Month-to-month,Fiber optic,84.05,Electronic check,2 months with us; contract: Month-to-month; internet: Fiber optic,no,no
+81,2506-TNFCO,0.86,1,Month-to-month,Fiber optic,69.55,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+82,2609-IAICY,0.86,1,Month-to-month,Fiber optic,77.15,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+83,8473-VUVJN,0.86,1,Month-to-month,Fiber optic,73.65,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+84,8309-IEYJD,0.86,1,Month-to-month,Fiber optic,70.6,Mailed check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,no
+85,5960-WPXQM,0.86,1,Month-to-month,Fiber optic,79.05,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+86,9787-XVQIU,0.86,1,Month-to-month,Fiber optic,75.3,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+87,0318-QUUOB,0.86,1,Month-to-month,Fiber optic,80.55,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+88,4614-NUVZD,0.85,1,Month-to-month,Fiber optic,81.1,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+89,1455-UGQVH,0.85,10,Month-to-month,Fiber optic,98.5,Electronic check,10 months with us; bill 98 USD; internet: Fiber optic,no,yes
+90,8098-LLAZX,0.85,4,Month-to-month,Fiber optic,95.45,Electronic check,4 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+91,2018-QKYGT,0.85,1,Month-to-month,Fiber optic,81.05,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,no
+92,4695-WJZUE,0.85,2,Month-to-month,Fiber optic,88.55,Electronic check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+93,9223-UCPVT,0.85,1,Month-to-month,Fiber optic,94.4,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+94,1374-DMZUI,0.85,4,Month-to-month,Fiber optic,94.3,Electronic check,4 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+95,8740-CRYFY,0.85,1,Month-to-month,Fiber optic,78.95,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+96,6496-SLWHQ,0.85,3,Month-to-month,Fiber optic,105.0,Electronic check,3 months with us; bill 105 USD; internet: Fiber optic,no,yes
+97,5277-ZLOOR,0.85,2,Month-to-month,Fiber optic,85.55,Electronic check,2 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+98,8062-YBDOE,0.85,1,Month-to-month,Fiber optic,69.65,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+99,3776-EKTKM,0.85,1,Month-to-month,DSL,36.45,Electronic check,1 month with us; contract: Month-to-month; senior,no,yes
+100,3422-LYEPQ,0.85,1,Month-to-month,Fiber optic,71.0,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+101,6356-ELRKD,0.85,1,Month-to-month,Fiber optic,95.6,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,yes,yes
+102,6618-RYATB,0.85,1,Month-to-month,Fiber optic,79.55,Mailed check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+103,4806-HIPDW,0.85,1,Month-to-month,Fiber optic,68.95,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+104,4424-TKOPW,0.85,2,Month-to-month,Fiber optic,93.85,Electronic check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+105,2720-WGKHP,0.85,2,Month-to-month,Fiber optic,94.0,Electronic check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+106,3765-JXVKY,0.85,1,Month-to-month,Fiber optic,74.7,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+107,1363-TXLSL,0.85,1,Month-to-month,Fiber optic,70.3,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+108,9124-LHCJQ,0.84,1,Month-to-month,Fiber optic,85.45,Mailed check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+109,9305-CDSKC,0.84,8,Month-to-month,Fiber optic,99.65,Electronic check,bill 100 USD; internet: Fiber optic; 8 months with us,no,yes
+110,2024-BASKD,0.84,1,Month-to-month,Fiber optic,74.6,Mailed check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+111,5134-IKDAY,0.84,1,Month-to-month,Fiber optic,69.8,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+112,2446-BEGGB,0.84,6,Month-to-month,Fiber optic,98.25,Electronic check,6 months with us; bill 98 USD; internet: Fiber optic,no,yes
+113,1157-BQCUW,0.84,1,Month-to-month,Fiber optic,74.95,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+114,1393-IMKZG,0.84,1,Month-to-month,Fiber optic,95.85,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,yes,no
+115,0235-KGSLC,0.84,1,Month-to-month,Fiber optic,85.55,Credit card (automatic),1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+116,0742-NXBGR,0.84,1,Month-to-month,Fiber optic,82.3,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+117,2636-ALXXZ,0.84,1,Month-to-month,Fiber optic,69.6,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+118,9681-OXGVC,0.84,5,Month-to-month,Fiber optic,100.5,Electronic check,5 months with us; internet: Fiber optic; bill 100 USD,no,yes
+119,1143-NMNQJ,0.84,2,Month-to-month,Fiber optic,85.7,Electronic check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+120,6861-XWTWQ,0.84,7,Month-to-month,Fiber optic,99.25,Electronic check,7 months with us; bill 99 USD; internet: Fiber optic,no,yes
+121,8372-JUXUI,0.84,1,Month-to-month,Fiber optic,74.35,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+122,5299-SJCZT,0.84,3,Month-to-month,Fiber optic,101.55,Bank transfer (automatic),3 months with us; bill 102 USD; internet: Fiber optic,no,yes
+123,6108-OQZDQ,0.84,4,Month-to-month,Fiber optic,97.95,Electronic check,4 months with us; bill 98 USD; internet: Fiber optic,no,yes
+124,7450-NWRTR,0.84,12,Month-to-month,Fiber optic,99.45,Electronic check,bill 99 USD; internet: Fiber optic; 12 months with us,no,yes
+125,8884-ADFVN,0.84,7,Month-to-month,Fiber optic,101.95,Electronic check,bill 102 USD; internet: Fiber optic; 7 months with us,no,yes
+126,8779-QRDMV,0.84,1,Month-to-month,DSL,39.65,Electronic check,1 month with us; phone service: No; contract: Month-to-month,no,yes
+127,4415-IJZTP,0.84,1,Month-to-month,Fiber optic,74.5,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+128,6474-FVJLC,0.84,2,Month-to-month,Fiber optic,86.0,Electronic check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+129,9885-CSMWE,0.84,1,Month-to-month,Fiber optic,78.45,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+130,4587-VVTOX,0.84,6,Month-to-month,Fiber optic,105.3,Electronic check,6 months with us; bill 105 USD; internet: Fiber optic,no,yes
+131,9057-SIHCH,0.84,3,Month-to-month,Fiber optic,96.6,Electronic check,3 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+132,8380-PEFPE,0.84,1,Month-to-month,Fiber optic,71.65,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+133,7932-WPTDS,0.84,1,Month-to-month,DSL,24.8,Electronic check,1 month with us; contract: Month-to-month; senior,no,yes
+134,1031-IIDEO,0.84,1,Month-to-month,Fiber optic,70.85,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+135,3489-HHPFY,0.84,2,Month-to-month,Fiber optic,84.05,Electronic check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+136,1846-XWOQN,0.84,1,Month-to-month,Fiber optic,70.15,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+137,9603-OAIHC,0.83,1,Month-to-month,Fiber optic,70.05,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,no
+138,5150-ITWWB,0.83,3,Month-to-month,Fiber optic,94.85,Electronic check,3 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+139,4702-IOQDC,0.83,1,Month-to-month,Fiber optic,70.1,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+140,6653-CBBOM,0.83,1,Month-to-month,Fiber optic,70.3,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+141,0328-GRPMV,0.83,1,Month-to-month,Fiber optic,70.1,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+142,2867-UIMSS,0.83,1,Month-to-month,Fiber optic,80.5,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+143,4750-ZRXIU,0.83,4,Month-to-month,Fiber optic,84.6,Electronic check,4 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+144,3296-SILRA,0.83,1,Month-to-month,Fiber optic,76.4,Mailed check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+145,4550-EVXNY,0.83,1,Month-to-month,Fiber optic,69.65,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+146,8821-XNHVZ,0.83,1,Month-to-month,Fiber optic,80.05,Mailed check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+147,7409-KIUTL,0.83,1,Month-to-month,Fiber optic,71.0,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+148,7665-TOALD,0.83,1,Month-to-month,Fiber optic,69.6,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+149,1304-NECVQ,0.83,2,Month-to-month,Fiber optic,78.55,Electronic check,2 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+150,7903-CMPEY,0.83,1,Month-to-month,Fiber optic,80.3,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,yes,yes
+151,6996-KNSML,0.83,1,Month-to-month,Fiber optic,74.9,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+152,7120-RFMVS,0.83,1,Month-to-month,Fiber optic,84.5,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+153,6857-VWJDT,0.83,1,Month-to-month,Fiber optic,95.65,Mailed check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+154,3746-EUBYR,0.83,1,Month-to-month,Fiber optic,74.6,Bank transfer (automatic),1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+155,5167-ZFFMM,0.83,1,Month-to-month,Fiber optic,90.85,Credit card (automatic),1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+156,9488-HGMJH,0.83,1,Month-to-month,Fiber optic,71.15,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+157,0488-GSLFR,0.83,1,Month-to-month,Fiber optic,69.5,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+158,6502-MJQAE,0.83,1,Month-to-month,Fiber optic,69.6,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+159,5567-WSELE,0.83,3,Month-to-month,Fiber optic,94.6,Electronic check,3 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+160,1853-UDXBW,0.83,1,Month-to-month,Fiber optic,70.0,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+161,3811-VBYBZ,0.83,7,Month-to-month,Fiber optic,99.8,Electronic check,bill 100 USD; 7 months with us; internet: Fiber optic,no,yes
+162,9094-AZPHK,0.83,15,Month-to-month,Fiber optic,100.15,Electronic check,bill 100 USD; internet: Fiber optic; 15 months with us,no,no
+163,7851-WZEKY,0.83,2,Month-to-month,Fiber optic,95.15,Electronic check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+164,5875-YPQFJ,0.83,1,Month-to-month,Fiber optic,69.9,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+165,9804-ICWBG,0.83,1,Month-to-month,Fiber optic,69.9,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+166,5542-TBBWB,0.83,1,Month-to-month,Fiber optic,69.9,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,no
+167,3494-JCHRQ,0.83,1,Month-to-month,Fiber optic,70.05,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+168,6372-RFVNS,0.83,1,Month-to-month,Fiber optic,78.8,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+169,8945-GRKHX,0.83,1,Month-to-month,Fiber optic,78.65,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+170,6702-OHFWR,0.82,1,Month-to-month,DSL,43.3,Electronic check,1 month with us; contract: Month-to-month; phone service: No,no,yes
+171,3428-XZMAZ,0.82,1,Month-to-month,Fiber optic,69.35,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+172,1977-STDKI,0.82,1,Month-to-month,Fiber optic,73.0,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+173,0137-OCGAB,0.82,1,Month-to-month,Fiber optic,80.2,Mailed check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+174,5032-MIYKT,0.82,1,Month-to-month,Fiber optic,70.7,Mailed check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,no
+175,8000-REIQB,0.82,1,Month-to-month,Fiber optic,69.95,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+176,5550-VFRLC,0.82,1,Month-to-month,Fiber optic,69.85,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+177,0781-LKXBR,0.82,9,Month-to-month,Fiber optic,100.5,Electronic check,internet: Fiber optic; 9 months with us; contract: Month-to-month,no,yes
+178,4822-RVYBB,0.82,8,Month-to-month,Fiber optic,100.6,Electronic check,internet: Fiber optic; 8 months with us; contract: Month-to-month,no,yes
+179,6960-HVYXR,0.82,1,Month-to-month,Fiber optic,76.0,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+180,2034-GDRCN,0.82,2,Month-to-month,Fiber optic,90.4,Electronic check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+181,6416-TVAIH,0.82,1,Month-to-month,Fiber optic,68.5,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+182,8644-XLFBW,0.82,1,Month-to-month,Fiber optic,71.65,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+183,4713-LZDRV,0.82,2,Month-to-month,Fiber optic,79.6,Electronic check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+184,8992-JQYUN,0.82,1,Month-to-month,DSL,50.35,Electronic check,1 month with us; phone service: No; contract: Month-to-month,no,yes
+185,8375-DKEBR,0.82,1,Month-to-month,Fiber optic,69.6,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+186,4871-JTKJF,0.82,1,Month-to-month,Fiber optic,69.65,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+187,0259-GBZSH,0.82,2,Month-to-month,Fiber optic,85.65,Electronic check,2 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+188,3097-NQYSN,0.82,2,Month-to-month,Fiber optic,86.85,Mailed check,2 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+189,2982-IHMFT,0.82,1,Month-to-month,Fiber optic,74.45,Mailed check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+190,1768-ZAIFU,0.82,1,Month-to-month,DSL,25.2,Electronic check,1 month with us; contract: Month-to-month; senior,no,yes
+191,9546-CQJSU,0.82,2,Month-to-month,Fiber optic,91.4,Electronic check,2 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+192,4927-WWOOZ,0.82,2,Month-to-month,Fiber optic,91.45,Electronic check,2 months with us; contract: Month-to-month; internet: Fiber optic,no,no
+193,2865-TCHJW,0.82,4,Month-to-month,Fiber optic,89.2,Electronic check,4 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+194,1496-GGSUK,0.82,1,Month-to-month,DSL,25.7,Mailed check,1 month with us; senior; contract: Month-to-month,no,yes
+195,1447-GIQMR,0.82,1,Month-to-month,Fiber optic,69.15,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+196,5376-DEQCP,0.82,1,Month-to-month,Fiber optic,70.6,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+197,3049-NDXFL,0.82,1,Month-to-month,Fiber optic,85.8,Mailed check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+198,7206-GZCDC,0.82,1,Month-to-month,Fiber optic,69.25,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+199,6877-TJMBR,0.82,1,Month-to-month,Fiber optic,84.8,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,yes,yes
+200,6457-GIRWB,0.82,1,Month-to-month,Fiber optic,69.35,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+201,0655-RBDUG,0.81,7,Month-to-month,Fiber optic,98.05,Bank transfer (automatic),7 months with us; bill 98 USD; internet: Fiber optic,no,yes
+202,0679-IDSTG,0.81,1,Month-to-month,Fiber optic,69.25,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+203,7294-TMAOP,0.81,1,Month-to-month,Fiber optic,90.55,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+204,1875-QIVME,0.81,2,Month-to-month,Fiber optic,104.4,Electronic check,2 months with us; bill 104 USD; internet: Fiber optic,yes,yes
+205,9399-APLBT,0.81,1,Month-to-month,Fiber optic,74.7,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+206,8042-JVNFH,0.81,1,Month-to-month,Fiber optic,71.35,Mailed check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+207,5797-APWZC,0.81,1,Month-to-month,Fiber optic,90.6,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+208,4234-XTNEA,0.81,2,Month-to-month,Fiber optic,79.95,Electronic check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+209,3244-DCJWY,0.81,1,Month-to-month,Fiber optic,70.25,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+210,2968-SSGAA,0.81,10,Month-to-month,Fiber optic,100.6,Electronic check,internet: Fiber optic; 10 months with us; bill 101 USD,no,yes
+211,9985-MWVIX,0.81,1,Month-to-month,Fiber optic,70.15,Mailed check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+212,2446-PLQVO,0.81,1,Month-to-month,Fiber optic,70.3,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+213,3707-GNWHM,0.81,1,Month-to-month,Fiber optic,74.25,Mailed check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+214,9728-FTTVZ,0.81,1,Month-to-month,Fiber optic,69.2,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+215,5054-IEXZT,0.81,1,Month-to-month,Fiber optic,75.35,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+216,2012-NWRPA,0.81,11,Month-to-month,Fiber optic,99.55,Electronic check,internet: Fiber optic; bill 100 USD; contract: Month-to-month,no,yes
+217,5275-SQEIZ,0.81,1,Month-to-month,Fiber optic,80.85,Mailed check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+218,6734-GMPVK,0.81,5,Month-to-month,Fiber optic,105.3,Electronic check,5 months with us; bill 105 USD; internet: Fiber optic,no,no
+219,0390-DCFDQ,0.81,1,Month-to-month,Fiber optic,70.45,Mailed check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+220,7660-HDPJV,0.81,1,Month-to-month,Fiber optic,69.2,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+221,1820-TQVEV,0.8,1,Month-to-month,Fiber optic,69.55,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+222,4510-HIMLV,0.8,1,Month-to-month,Fiber optic,69.8,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+223,7254-IQWOZ,0.8,1,Month-to-month,Fiber optic,69.65,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+224,1285-OKIPP,0.8,1,Month-to-month,Fiber optic,79.9,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+225,5393-RXQSZ,0.8,1,Month-to-month,Fiber optic,79.6,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+226,9019-QVLZD,0.8,1,Month-to-month,Fiber optic,79.55,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+227,5196-SGOAK,0.8,1,Month-to-month,Fiber optic,75.7,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+228,5564-NEMQO,0.8,1,Month-to-month,Fiber optic,75.3,Bank transfer (automatic),1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+229,2777-PHDEI,0.8,1,Month-to-month,Fiber optic,78.05,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+230,4078-SAYYN,0.8,11,Month-to-month,Fiber optic,100.75,Electronic check,bill 101 USD; internet: Fiber optic; contract: Month-to-month,no,yes
+231,2920-RNCEZ,0.8,1,Month-to-month,Fiber optic,69.95,Credit card (automatic),1 month with us; internet: Fiber optic; contract: Month-to-month,no,no
+232,3049-SOLAY,0.8,3,Month-to-month,Fiber optic,95.2,Electronic check,3 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+233,0375-HVGXO,0.8,1,Month-to-month,DSL,34.7,Electronic check,1 month with us; contract: Month-to-month; phone service: No,no,yes
+234,1618-CFHME,0.8,2,Month-to-month,Fiber optic,75.9,Electronic check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+235,1448-PWKYE,0.8,1,Month-to-month,Fiber optic,80.0,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+236,5052-PNLOS,0.8,3,Month-to-month,Fiber optic,105.35,Bank transfer (automatic),3 months with us; internet: Fiber optic; bill 105 USD,no,yes
+237,3716-BDVDB,0.8,1,Month-to-month,Fiber optic,69.1,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+238,3801-HMYNL,0.8,1,Month-to-month,Fiber optic,89.15,Mailed check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+239,0637-KVDLV,0.8,2,Month-to-month,Fiber optic,76.5,Electronic check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+240,5378-IKEEG,0.8,1,Month-to-month,DSL,35.75,Electronic check,1 month with us; contract: Month-to-month; phone service: No,no,yes
+241,7465-ZZRVX,0.8,1,Month-to-month,Fiber optic,70.35,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,no
+242,3091-FYHKI,0.8,1,Month-to-month,DSL,35.45,Electronic check,1 month with us; phone service: No; contract: Month-to-month,no,yes
+243,0841-NULXI,0.8,1,Month-to-month,DSL,35.55,Electronic check,1 month with us; phone service: No; contract: Month-to-month,no,yes
+244,4132-KALRO,0.8,4,Month-to-month,Fiber optic,100.85,Mailed check,4 months with us; internet: Fiber optic; bill 101 USD,yes,no
+245,6910-HADCM,0.8,1,Month-to-month,Fiber optic,76.35,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+246,5419-CONWX,0.8,4,Month-to-month,Fiber optic,99.8,Credit card (automatic),4 months with us; bill 100 USD; internet: Fiber optic,no,yes
+247,0564-JJHGS,0.79,9,Month-to-month,Fiber optic,95.5,Electronic check,9 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+248,1640-PLFMP,0.79,1,Month-to-month,Fiber optic,70.25,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,no
+249,2265-CYWIV,0.79,4,Month-to-month,Fiber optic,99.6,Electronic check,4 months with us; bill 100 USD; internet: Fiber optic,yes,yes
+250,8593-WHYHV,0.79,3,Month-to-month,Fiber optic,85.3,Electronic check,3 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+251,5043-TRZWM,0.79,1,Month-to-month,Fiber optic,75.55,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,no
+252,3006-XIMLN,0.79,2,Month-to-month,Fiber optic,94.2,Bank transfer (automatic),2 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+253,2660-EMUBI,0.79,10,Month-to-month,Fiber optic,95.35,Electronic check,internet: Fiber optic; 10 months with us; contract: Month-to-month,no,yes
+254,3389-YGYAI,0.79,8,Month-to-month,Fiber optic,105.5,Electronic check,8 months with us; internet: Fiber optic; bill 106 USD,no,yes
+255,8258-GSTJK,0.79,3,Month-to-month,Fiber optic,77.0,Electronic check,3 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+256,5186-SAMNZ,0.79,1,Month-to-month,Fiber optic,69.5,Bank transfer (automatic),1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+257,1746-TGTWV,0.79,1,Month-to-month,Fiber optic,75.35,Credit card (automatic),1 month with us; internet: Fiber optic; contract: Month-to-month,no,no
+258,4929-XIHVW,0.79,2,Month-to-month,Fiber optic,95.5,Credit card (automatic),2 months with us; bill 96 USD; internet: Fiber optic,no,no
+259,0697-ZMSWS,0.79,4,Month-to-month,Fiber optic,85.65,Electronic check,4 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+260,4603-JANFB,0.79,1,Month-to-month,Fiber optic,69.85,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+261,6615-NGGZJ,0.79,14,Month-to-month,Fiber optic,100.55,Electronic check,internet: Fiber optic; bill 101 USD; 14 months with us,no,yes
+262,0023-HGHWL,0.79,1,Month-to-month,DSL,25.1,Electronic check,1 month with us; contract: Month-to-month; phone service: No,no,yes
+263,2642-DTVCO,0.79,9,Month-to-month,Fiber optic,85.05,Electronic check,9 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+264,4626-GYCZP,0.79,7,Month-to-month,Fiber optic,93.85,Electronic check,internet: Fiber optic; bill 94 USD; 7 months with us,no,yes
+265,4445-ZJNMU,0.79,9,Month-to-month,Fiber optic,99.3,Credit card (automatic),9 months with us; bill 99 USD; internet: Fiber optic,no,no
+266,0897-FEGMU,0.79,11,Month-to-month,Fiber optic,99.5,Electronic check,bill 100 USD; internet: Fiber optic; contract: Month-to-month,no,yes
+267,0616-ATFGB,0.79,1,Month-to-month,DSL,25.05,Electronic check,1 month with us; senior; phone service: No,no,yes
+268,4298-OYIFC,0.79,15,Month-to-month,Fiber optic,103.45,Electronic check,bill 103 USD; internet: Fiber optic; 15 months with us,yes,no
+269,2754-SDJRD,0.79,8,Month-to-month,Fiber optic,100.15,Credit card (automatic),8 months with us; internet: Fiber optic; bill 100 USD,yes,no
+270,8775-ERLNB,0.79,1,Month-to-month,Fiber optic,74.3,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,no
+271,9172-ANCRX,0.79,10,Month-to-month,Fiber optic,98.7,Electronic check,bill 99 USD; 10 months with us; internet: Fiber optic,yes,yes
+272,4274-OWWYO,0.79,1,Month-to-month,Fiber optic,74.35,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+273,9061-TIHDA,0.79,13,Month-to-month,Fiber optic,95.25,Electronic check,internet: Fiber optic; contract: Month-to-month; 13 months with us,no,yes
+274,3422-GALYP,0.79,2,Month-to-month,Fiber optic,79.45,Electronic check,2 months with us; contract: Month-to-month; internet: Fiber optic,no,no
+275,1273-MTETI,0.78,4,Month-to-month,Fiber optic,88.85,Electronic check,4 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+276,0754-UKWQP,0.78,2,Month-to-month,Fiber optic,95.85,Electronic check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+277,8161-QYMTT,0.78,7,Month-to-month,Fiber optic,94.1,Electronic check,internet: Fiber optic; 7 months with us; contract: Month-to-month,no,no
+278,9444-JTXHZ,0.78,1,Month-to-month,Fiber optic,76.2,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+279,9290-SHCMB,0.78,13,Month-to-month,Fiber optic,96.85,Electronic check,13 months with us; internet: Fiber optic; bill 97 USD,no,no
+280,0916-QOFDP,0.78,14,Month-to-month,Fiber optic,95.8,Electronic check,internet: Fiber optic; 14 months with us; contract: Month-to-month,no,no
+281,7488-MXJIV,0.78,4,Month-to-month,Fiber optic,85.65,Electronic check,4 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+282,5644-PDMZC,0.78,2,Month-to-month,Fiber optic,89.5,Electronic check,2 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+283,6407-UTSLV,0.78,2,Month-to-month,Fiber optic,83.8,Bank transfer (automatic),2 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+284,7938-OUHIO,0.78,3,Month-to-month,Fiber optic,98.7,Electronic check,3 months with us; bill 99 USD; internet: Fiber optic,yes,yes
+285,0702-PGIBZ,0.78,4,Month-to-month,Fiber optic,101.7,Electronic check,4 months with us; bill 102 USD; internet: Fiber optic,no,yes
+286,6350-XFYGW,0.78,4,Month-to-month,Fiber optic,94.75,Electronic check,4 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+287,1980-KXVPM,0.78,3,Month-to-month,Fiber optic,75.05,Credit card (automatic),3 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+288,6772-KSATR,0.78,1,Month-to-month,Fiber optic,81.7,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,yes,yes
+289,1086-LXKFY,0.78,1,Month-to-month,Fiber optic,69.1,Mailed check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+290,6630-UJZMY,0.78,4,Month-to-month,Fiber optic,83.25,Electronic check,4 months with us; contract: Month-to-month; internet: Fiber optic,no,no
+291,2880-FPNAE,0.78,2,Month-to-month,Fiber optic,74.2,Electronic check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+292,8510-AWCXC,0.78,13,Month-to-month,Fiber optic,100.8,Electronic check,internet: Fiber optic; 13 months with us; bill 101 USD,yes,yes
+293,2205-YMZZJ,0.78,7,Month-to-month,Fiber optic,84.8,Electronic check,7 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+294,6688-UZPWD,0.78,11,Month-to-month,Fiber optic,102.0,Electronic check,bill 102 USD; internet: Fiber optic; contract: Month-to-month,no,yes
+295,3387-VATUS,0.78,5,Month-to-month,Fiber optic,94.85,Bank transfer (automatic),5 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+296,1624-NALOJ,0.78,5,Month-to-month,Fiber optic,89.8,Electronic check,5 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+297,9747-DDZOS,0.77,1,Month-to-month,Fiber optic,73.5,Bank transfer (automatic),1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+298,3677-IYRBF,0.77,2,Month-to-month,DSL,30.4,Electronic check,2 months with us; contract: Month-to-month; phone service: No,no,yes
+299,3902-FOIGH,0.77,12,Month-to-month,Fiber optic,101.35,Electronic check,internet: Fiber optic; bill 101 USD; contract: Month-to-month,no,yes
+300,3276-HDUEG,0.77,1,Month-to-month,Fiber optic,75.05,Mailed check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+301,6210-KBBPI,0.77,9,Month-to-month,Fiber optic,99.45,Credit card (automatic),bill 99 USD; internet: Fiber optic; 9 months with us,no,yes
+302,7590-VHVEG,0.77,1,Month-to-month,DSL,29.85,Electronic check,1 month with us; contract: Month-to-month; phone service: No,no,no
+303,1078-TDCRN,0.77,3,Month-to-month,DSL,30.75,Electronic check,3 months with us; senior; phone service: No,no,no
+304,3797-VTIDR,0.77,1,Month-to-month,DSL,23.45,Electronic check,1 month with us; contract: Month-to-month; phone service: No,no,yes
+305,2013-SGDXK,0.77,1,Month-to-month,Fiber optic,84.3,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+306,5380-AFSSK,0.77,5,Month-to-month,Fiber optic,93.9,Mailed check,5 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+307,1915-IOFGU,0.77,1,Month-to-month,Fiber optic,70.5,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+308,2454-RPBRZ,0.77,12,Month-to-month,Fiber optic,98.1,Electronic check,bill 98 USD; internet: Fiber optic; contract: Month-to-month,no,yes
+309,3320-VEOYC,0.77,14,Month-to-month,Fiber optic,95.6,Electronic check,internet: Fiber optic; contract: Month-to-month; payment: Electronic check,no,no
+310,0231-LXVAP,0.77,1,Month-to-month,Fiber optic,75.9,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,yes,yes
+311,0196-VULGZ,0.77,6,Month-to-month,Fiber optic,84.35,Electronic check,6 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+312,9965-YOKZB,0.77,9,Month-to-month,Fiber optic,83.85,Electronic check,internet: Fiber optic; 9 months with us; contract: Month-to-month,no,yes
+313,2180-DXNEG,0.77,12,Month-to-month,Fiber optic,96.0,Electronic check,12 months with us; internet: Fiber optic; bill 96 USD,no,yes
+314,2262-SLNVK,0.77,1,Month-to-month,Fiber optic,70.1,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,no
+315,6215-NQCPY,0.77,15,Month-to-month,Fiber optic,99.7,Electronic check,bill 100 USD; internet: Fiber optic; 15 months with us,yes,no
+316,7074-IEVOJ,0.77,3,Month-to-month,Fiber optic,79.4,Electronic check,3 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+317,7526-BEZQB,0.77,12,Month-to-month,Fiber optic,96.05,Electronic check,internet: Fiber optic; bill 96 USD; contract: Month-to-month,no,yes
+318,1866-OBPNR,0.77,1,Month-to-month,Fiber optic,74.6,Credit card (automatic),1 month with us; internet: Fiber optic; contract: Month-to-month,no,no
+319,1334-FJSVR,0.77,1,Month-to-month,DSL,24.25,Electronic check,1 month with us; contract: Month-to-month; phone service: No,no,yes
+320,6328-ZPBGN,0.76,11,Month-to-month,Fiber optic,95.15,Bank transfer (automatic),internet: Fiber optic; 11 months with us; contract: Month-to-month,no,yes
+321,2619-WFQWU,0.76,1,Month-to-month,Fiber optic,70.15,Mailed check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+322,4395-PZMSN,0.76,5,Month-to-month,Fiber optic,85.55,Electronic check,5 months with us; contract: Month-to-month; bill 86 USD,no,no
+323,4548-SDBKE,0.76,5,Month-to-month,Fiber optic,85.2,Electronic check,5 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+324,7365-BVCJH,0.76,1,Month-to-month,DSL,24.4,Electronic check,1 month with us; contract: Month-to-month; phone service: No,no,no
+325,0871-URUWO,0.76,13,Month-to-month,Fiber optic,102.25,Credit card (automatic),internet: Fiber optic; bill 102 USD; 13 months with us,no,yes
+326,1450-GALXR,0.76,10,Month-to-month,Fiber optic,98.5,Electronic check,10 months with us; internet: Fiber optic; bill 98 USD,yes,yes
+327,5561-NWEVX,0.76,2,Month-to-month,Fiber optic,79.2,Electronic check,2 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+328,3871-IKPYH,0.76,1,Month-to-month,Fiber optic,69.1,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+329,9617-INGJY,0.76,1,Month-to-month,Fiber optic,70.6,Mailed check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,no
+330,6161-UUUTA,0.76,3,Month-to-month,Fiber optic,79.9,Electronic check,3 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+331,0680-DFNNY,0.76,15,Month-to-month,Fiber optic,101.1,Electronic check,internet: Fiber optic; contract: Month-to-month; payment: Electronic check,no,yes
+332,1678-FYZOW,0.76,3,Month-to-month,Fiber optic,79.4,Electronic check,3 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+333,8752-STIVR,0.76,4,Month-to-month,Fiber optic,79.0,Electronic check,4 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+334,5583-SXDAG,0.76,1,Month-to-month,Fiber optic,70.0,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+335,8739-XNIKG,0.76,5,Month-to-month,Fiber optic,84.0,Electronic check,5 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+336,7548-SEPYI,0.76,5,Month-to-month,Fiber optic,96.25,Electronic check,5 months with us; bill 96 USD; internet: Fiber optic,no,yes
+337,1200-TUZHR,0.76,8,Month-to-month,Fiber optic,85.2,Electronic check,internet: Fiber optic; contract: Month-to-month; bill 85 USD,no,no
+338,3066-RRJIO,0.76,1,Month-to-month,Fiber optic,69.95,Mailed check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+339,3643-AHCFP,0.76,7,Month-to-month,Fiber optic,95.6,Bank transfer (automatic),7 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+340,9840-EFJQB,0.76,1,Month-to-month,Fiber optic,74.35,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,no
+341,4192-GORJT,0.76,5,Month-to-month,Fiber optic,94.45,Electronic check,5 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+342,2215-ZAFGX,0.76,9,Month-to-month,Fiber optic,85.5,Electronic check,internet: Fiber optic; contract: Month-to-month; bill 86 USD,no,no
+343,4140-MUHUG,0.75,3,Month-to-month,Fiber optic,86.85,Electronic check,3 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+344,2982-VPSGI,0.75,11,Month-to-month,Fiber optic,94.0,Electronic check,internet: Fiber optic; 11 months with us; contract: Month-to-month,no,yes
+345,0968-GSIKN,0.75,1,Month-to-month,Fiber optic,70.8,Mailed check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+346,4951-UKAAQ,0.75,4,Month-to-month,Fiber optic,88.95,Electronic check,4 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+347,3191-CSNMG,0.75,3,Month-to-month,Fiber optic,80.7,Electronic check,3 months with us; contract: Month-to-month; internet: Fiber optic,no,no
+348,0334-GDDSO,0.75,3,Month-to-month,Fiber optic,81.35,Electronic check,3 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+349,1197-BVMVG,0.75,4,Month-to-month,Fiber optic,74.45,Electronic check,4 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+350,7943-RQCHR,0.75,9,Month-to-month,Fiber optic,94.75,Electronic check,9 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+351,3292-PBZEJ,0.75,11,Month-to-month,Fiber optic,111.4,Electronic check,11 months with us; internet: Fiber optic; bill 111 USD,yes,no
+352,9231-ZJYAM,0.75,4,Month-to-month,Fiber optic,78.85,Electronic check,4 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+353,4847-TAJYI,0.75,6,Month-to-month,Fiber optic,89.35,Electronic check,6 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+354,9317-WZPGV,0.75,2,Month-to-month,Fiber optic,79.75,Bank transfer (automatic),2 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+355,7595-EUIVN,0.75,1,Month-to-month,Fiber optic,75.8,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+356,1075-BGWOH,0.75,16,Month-to-month,Fiber optic,98.75,Electronic check,internet: Fiber optic; contract: Month-to-month; bill 99 USD,no,yes
+357,5293-WXJAK,0.75,11,Month-to-month,Fiber optic,104.05,Bank transfer (automatic),bill 104 USD; 11 months with us; internet: Fiber optic,yes,yes
+358,3319-DWOEP,0.75,6,Month-to-month,Fiber optic,95.75,Electronic check,6 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+359,8972-HJWNV,0.75,7,Month-to-month,Fiber optic,84.55,Electronic check,7 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+360,6969-MVBAI,0.75,9,Month-to-month,Fiber optic,90.1,Electronic check,internet: Fiber optic; contract: Month-to-month; 9 months with us,no,no
+361,3606-TWKGI,0.75,13,Month-to-month,Fiber optic,106.9,Electronic check,internet: Fiber optic; bill 107 USD; contract: Month-to-month,no,yes
+362,8337-UPOAQ,0.75,10,Month-to-month,Fiber optic,89.8,Electronic check,internet: Fiber optic; contract: Month-to-month; 10 months with us,no,yes
+363,0220-EBGCE,0.75,2,Month-to-month,Fiber optic,85.85,Electronic check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+364,5348-CAGXB,0.75,12,Month-to-month,Fiber optic,89.55,Electronic check,internet: Fiber optic; 12 months with us; contract: Month-to-month,no,no
+365,0661-XEYAN,0.75,1,Month-to-month,DSL,25.8,Mailed check,1 month with us; contract: Month-to-month; senior,no,yes
+366,1173-XZPYF,0.75,11,Month-to-month,Fiber optic,89.2,Electronic check,internet: Fiber optic; 11 months with us; contract: Month-to-month,no,no
+367,9878-TNQGW,0.75,2,Month-to-month,Fiber optic,80.95,Electronic check,2 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+368,3621-CEOVK,0.75,14,Month-to-month,Fiber optic,100.2,Electronic check,internet: Fiber optic; contract: Month-to-month; bill 100 USD,no,yes
+369,9940-RHLFB,0.75,1,Month-to-month,Fiber optic,75.3,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+370,9957-YODKZ,0.75,6,Month-to-month,Fiber optic,80.8,Electronic check,6 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+371,6140-QNRQQ,0.75,1,Month-to-month,Fiber optic,71.55,Mailed check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+372,2516-VQRRV,0.75,2,Month-to-month,Fiber optic,75.45,Mailed check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+373,7145-FEJWU,0.75,12,Month-to-month,Fiber optic,105.3,Electronic check,internet: Fiber optic; bill 105 USD; contract: Month-to-month,no,no
+374,8780-IXSTS,0.75,6,Month-to-month,Fiber optic,90.1,Electronic check,6 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+375,7908-QCBCA,0.74,1,Month-to-month,Fiber optic,69.4,Mailed check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+376,0880-TKATG,0.74,4,Month-to-month,Fiber optic,101.15,Electronic check,4 months with us; bill 101 USD; internet: Fiber optic,no,yes
+377,2672-DZUOY,0.74,1,Month-to-month,DSL,25.15,Electronic check,1 month with us; contract: Month-to-month; phone service: No,no,yes
+378,5956-YHHRX,0.74,21,Month-to-month,Fiber optic,104.35,Electronic check,internet: Fiber optic; bill 104 USD; contract: Month-to-month,no,no
+379,9334-GWGOW,0.74,7,Month-to-month,Fiber optic,74.85,Electronic check,7 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+380,2077-MPJQO,0.74,7,Month-to-month,Fiber optic,75.4,Electronic check,7 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+381,2462-XIIJB,0.74,5,Month-to-month,Fiber optic,92.5,Electronic check,5 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+382,9221-OTIVJ,0.74,14,Month-to-month,Fiber optic,104.85,Electronic check,internet: Fiber optic; bill 105 USD; contract: Month-to-month,no,yes
+383,1122-JWTJW,0.74,1,Month-to-month,Fiber optic,70.65,Mailed check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+384,7235-NXZCP,0.74,2,Month-to-month,Fiber optic,74.85,Mailed check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+385,8622-ZLFKO,0.74,6,Month-to-month,Fiber optic,90.75,Electronic check,6 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+386,1925-TIBLE,0.74,7,Month-to-month,Fiber optic,86.5,Electronic check,7 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+387,5889-LFOLL,0.74,13,Month-to-month,Fiber optic,84.6,Electronic check,internet: Fiber optic; 13 months with us; contract: Month-to-month,no,yes
+388,8168-UQWWF,0.74,11,Month-to-month,Fiber optic,97.85,Bank transfer (automatic),internet: Fiber optic; bill 98 USD; contract: Month-to-month,no,yes
+389,5349-IECLD,0.74,2,Month-to-month,Fiber optic,94.95,Electronic check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+390,6786-OBWQR,0.74,5,Month-to-month,Fiber optic,80.85,Electronic check,5 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+391,0812-WUPTB,0.74,1,Month-to-month,Fiber optic,70.85,Mailed check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+392,8245-UMPYT,0.74,16,Month-to-month,Fiber optic,96.4,Electronic check,internet: Fiber optic; contract: Month-to-month; bill 96 USD,no,yes
+393,2612-RANWT,0.74,12,Month-to-month,Fiber optic,100.15,Bank transfer (automatic),bill 100 USD; internet: Fiber optic; contract: Month-to-month,no,yes
+394,1062-LHZOD,0.74,1,Month-to-month,Fiber optic,69.9,Mailed check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+395,8058-JMEQO,0.74,9,Month-to-month,Fiber optic,84.45,Electronic check,internet: Fiber optic; contract: Month-to-month; 9 months with us,no,yes
+396,2424-WVHPL,0.74,1,Month-to-month,Fiber optic,74.7,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,yes,no
+397,3793-MMFUH,0.74,13,Month-to-month,Fiber optic,95.05,Electronic check,internet: Fiber optic; contract: Month-to-month; payment: Electronic check,no,yes
+398,0187-QSXOE,0.74,7,Month-to-month,Fiber optic,89.0,Electronic check,7 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+399,4581-SSPWD,0.74,3,Month-to-month,Fiber optic,75.8,Electronic check,3 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+400,0674-EYYZV,0.74,1,Month-to-month,DSL,54.65,Electronic check,1 month with us; contract: Month-to-month; payment: Electronic check,no,no
+401,5835-BEQEU,0.74,3,Month-to-month,Fiber optic,76.95,Electronic check,3 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+402,7760-OYPDY,0.74,2,Month-to-month,Fiber optic,80.65,Electronic check,2 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+403,9025-AOMKI,0.74,6,Month-to-month,Fiber optic,93.55,Bank transfer (automatic),6 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+404,4115-NZRKS,0.74,7,Month-to-month,Fiber optic,89.15,Electronic check,7 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+405,8808-ELEHO,0.74,8,Month-to-month,Fiber optic,81.25,Electronic check,internet: Fiber optic; 8 months with us; contract: Month-to-month,no,yes
+406,7314-OXENN,0.74,2,Month-to-month,Fiber optic,82.0,Electronic check,2 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+407,5519-NPHVG,0.74,12,Month-to-month,Fiber optic,94.2,Electronic check,internet: Fiber optic; contract: Month-to-month; bill 94 USD,no,yes
+408,3519-ZKXGG,0.74,3,Month-to-month,Fiber optic,75.85,Electronic check,3 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+409,5095-AESKG,0.74,3,Month-to-month,Fiber optic,91.5,Credit card (automatic),3 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+410,2027-FECZV,0.74,12,Month-to-month,Fiber optic,106.7,Electronic check,bill 107 USD; internet: Fiber optic; contract: Month-to-month,no,yes
+411,2952-QAYZF,0.74,5,Month-to-month,Fiber optic,85.3,Electronic check,5 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+412,3295-YVUSR,0.74,2,Month-to-month,Fiber optic,72.6,Mailed check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+413,5935-FCCNB,0.74,17,Month-to-month,Fiber optic,94.2,Electronic check,internet: Fiber optic; contract: Month-to-month; payment: Electronic check,no,no
+414,7576-OYWBN,0.74,3,Month-to-month,Fiber optic,76.05,Electronic check,3 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+415,4086-YQSNZ,0.74,3,Month-to-month,Fiber optic,80.4,Electronic check,3 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+416,3372-KWFBM,0.74,16,Month-to-month,Fiber optic,86.6,Electronic check,internet: Fiber optic; contract: Month-to-month; payment: Electronic check,no,yes
+417,5956-VKDTT,0.74,5,Month-to-month,Fiber optic,74.35,Electronic check,5 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+418,0515-YPMCW,0.74,1,Month-to-month,Fiber optic,70.45,Mailed check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+419,2862-PFNIK,0.74,1,Month-to-month,DSL,24.7,Electronic check,1 month with us; contract: Month-to-month; payment: Electronic check,no,no
+420,1579-KLYDT,0.74,7,Month-to-month,Fiber optic,90.45,Electronic check,internet: Fiber optic; 7 months with us; contract: Month-to-month,no,yes
+421,4501-EQDRN,0.74,1,Month-to-month,Fiber optic,69.7,Bank transfer (automatic),1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+422,7228-OMTPN,0.74,4,Month-to-month,Fiber optic,88.45,Electronic check,4 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+423,4952-YSOGZ,0.74,4,Month-to-month,Fiber optic,85.95,Electronic check,4 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+424,7779-LGOVN,0.74,10,Month-to-month,Fiber optic,86.65,Electronic check,internet: Fiber optic; contract: Month-to-month; 10 months with us,no,yes
+425,4090-KPJIP,0.74,3,Month-to-month,Fiber optic,74.95,Electronic check,3 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+426,4482-EWFMI,0.74,2,Month-to-month,Fiber optic,69.7,Electronic check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+427,7394-LWLYN,0.74,2,Month-to-month,Fiber optic,70.15,Electronic check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+428,3177-LASXD,0.74,1,Month-to-month,Fiber optic,71.35,Electronic check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+429,1740-CSDJP,0.74,1,Month-to-month,DSL,35.25,Bank transfer (automatic),1 month with us; contract: Month-to-month; phone service: No,no,yes
+430,9451-LPGOO,0.73,7,Month-to-month,Fiber optic,86.8,Electronic check,7 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+431,1960-UYCNN,0.73,10,Month-to-month,Fiber optic,95.25,Electronic check,10 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+432,7817-BOQPW,0.73,2,Month-to-month,Fiber optic,75.55,Electronic check,2 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+433,5565-FILXA,0.73,16,Month-to-month,Fiber optic,96.15,Electronic check,internet: Fiber optic; bill 96 USD; contract: Month-to-month,no,yes
+434,2897-DOVND,0.73,2,Month-to-month,Fiber optic,69.8,Electronic check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+435,0684-AOSIH,0.73,1,Month-to-month,Fiber optic,95.0,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,yes,yes
+436,7398-SKNQZ,0.73,3,Month-to-month,Fiber optic,94.9,Electronic check,3 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+437,4706-DGAHW,0.73,1,Month-to-month,DSL,45.2,Electronic check,1 month with us; contract: Month-to-month; senior,no,no
+438,3198-VELRD,0.73,3,Month-to-month,Fiber optic,84.75,Bank transfer (automatic),3 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+439,3727-RJMEO,0.73,6,Month-to-month,Fiber optic,82.85,Electronic check,6 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+440,1981-INRFU,0.73,2,Month-to-month,Fiber optic,79.75,Electronic check,2 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+441,4795-KTRTH,0.73,5,Month-to-month,Fiber optic,81.0,Electronic check,5 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+442,1724-BQUHA,0.73,5,Month-to-month,Fiber optic,89.5,Electronic check,5 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+443,1569-TTNYJ,0.73,5,Month-to-month,Fiber optic,78.75,Electronic check,5 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+444,6086-ESGRL,0.73,1,Month-to-month,Fiber optic,80.15,Credit card (automatic),1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+445,7568-PODML,0.73,1,Month-to-month,DSL,45.3,Mailed check,1 month with us; contract: Month-to-month; phone service: No,no,yes
+446,8086-OVPWV,0.73,2,Month-to-month,Fiber optic,80.2,Electronic check,2 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+447,9330-IJWIO,0.73,13,Month-to-month,Fiber optic,100.35,Electronic check,bill 100 USD; internet: Fiber optic; contract: Month-to-month,yes,yes
+448,5383-MMTWC,0.73,8,Month-to-month,Fiber optic,84.0,Electronic check,internet: Fiber optic; contract: Month-to-month; 8 months with us,no,yes
+449,9944-HKVVB,0.73,3,Month-to-month,Fiber optic,95.1,Electronic check,3 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+450,6892-EZDTG,0.73,4,Month-to-month,Fiber optic,91.65,Electronic check,4 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+451,4228-ZGYUW,0.73,4,Month-to-month,Fiber optic,90.05,Electronic check,4 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+452,0011-IGKFF,0.73,13,Month-to-month,Fiber optic,98.0,Electronic check,bill 98 USD; internet: Fiber optic; contract: Month-to-month,no,yes
+453,0928-JMXNP,0.73,4,Month-to-month,DSL,29.9,Electronic check,4 months with us; contract: Month-to-month; phone service: No,no,no
+454,5940-AHUHD,0.73,1,Month-to-month,Fiber optic,70.6,Mailed check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+455,3841-CONLJ,0.73,1,Month-to-month,DSL,35.0,Electronic check,1 month with us; contract: Month-to-month; phone service: No,no,no
+456,3462-BJQQA,0.73,6,Month-to-month,Fiber optic,89.75,Electronic check,6 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+457,7330-WZLNC,0.73,5,Month-to-month,Fiber optic,90.8,Electronic check,5 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+458,1389-CXMLU,0.73,3,Month-to-month,Fiber optic,91.05,Electronic check,3 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+459,6015-VVHHE,0.73,5,Month-to-month,Fiber optic,83.15,Credit card (automatic),5 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+460,9306-CPCBC,0.73,3,Month-to-month,Fiber optic,74.25,Electronic check,3 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+461,9894-EZEWG,0.73,1,Month-to-month,Fiber optic,74.3,Credit card (automatic),1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+462,2081-VEYEH,0.73,3,Month-to-month,Fiber optic,107.95,Electronic check,3 months with us; bill 108 USD; internet: Fiber optic,yes,no
+463,4342-HENTK,0.73,2,Month-to-month,Fiber optic,70.65,Electronic check,2 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+464,1084-UQCHV,0.73,1,Month-to-month,Fiber optic,69.75,Bank transfer (automatic),1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+465,5299-RULOA,0.73,10,Month-to-month,Fiber optic,100.25,Electronic check,bill 100 USD; 10 months with us; internet: Fiber optic,yes,yes
+466,2856-HYAPG,0.72,1,Month-to-month,Fiber optic,68.65,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+467,9611-CTWIH,0.72,3,Month-to-month,Fiber optic,89.45,Electronic check,3 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+468,8107-KNCIM,0.72,14,Month-to-month,Fiber optic,75.1,Electronic check,internet: Fiber optic; 14 months with us; contract: Month-to-month,no,no
+469,2789-HQBOU,0.72,3,Month-to-month,Fiber optic,80.35,Electronic check,3 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+470,4749-OJKQU,0.72,4,Month-to-month,Fiber optic,75.65,Electronic check,4 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+471,6060-DRTNL,0.72,5,Month-to-month,Fiber optic,84.85,Mailed check,5 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+472,0404-SWRVG,0.72,3,Month-to-month,Fiber optic,74.4,Electronic check,3 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+473,5698-BQJOH,0.72,9,Month-to-month,Fiber optic,94.4,Electronic check,9 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+474,6683-VLCTZ,0.72,20,Month-to-month,Fiber optic,98.55,Electronic check,internet: Fiber optic; bill 99 USD; contract: Month-to-month,no,yes
+475,7130-VTEWQ,0.72,8,Month-to-month,Fiber optic,75.75,Electronic check,internet: Fiber optic; 8 months with us; contract: Month-to-month,no,yes
+476,5357-TZHPP,0.72,9,Month-to-month,Fiber optic,84.4,Credit card (automatic),9 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+477,8361-LTMKD,0.72,4,Month-to-month,Fiber optic,74.4,Mailed check,4 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+478,9185-TQCVP,0.72,14,Month-to-month,Fiber optic,85.15,Electronic check,internet: Fiber optic; contract: Month-to-month; bill 85 USD,no,yes
+479,4060-LDNLU,0.72,7,Month-to-month,Fiber optic,96.2,Electronic check,7 months with us; internet: Fiber optic; bill 96 USD,no,no
+480,0722-TROQR,0.72,4,Month-to-month,Fiber optic,74.9,Electronic check,4 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+481,8931-GJJIQ,0.72,9,Month-to-month,Fiber optic,83.3,Electronic check,internet: Fiber optic; 9 months with us; contract: Month-to-month,no,yes
+482,5276-KQWHG,0.72,2,Month-to-month,Fiber optic,69.6,Electronic check,2 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+483,7153-OANIO,0.72,1,Month-to-month,Fiber optic,69.95,Electronic check,1 month with us; internet: Fiber optic; contract: Month-to-month,no,yes
+484,8040-MNRTF,0.72,1,Month-to-month,Fiber optic,71.1,Mailed check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,no
+485,0151-ONTOV,0.72,1,Month-to-month,Fiber optic,70.9,Mailed check,1 month with us; contract: Month-to-month; internet: Fiber optic,no,yes
+486,1567-DSCIC,0.72,8,Month-to-month,Fiber optic,94.0,Electronic check,internet: Fiber optic; bill 94 USD; contract: Month-to-month,no,yes
+487,2990-HWIML,0.72,6,Month-to-month,Fiber optic,89.5,Electronic check,6 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+488,3217-FZDMN,0.72,8,Month-to-month,Fiber optic,94.45,Credit card (automatic),8 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+489,6229-LSCKB,0.72,6,Month-to-month,Fiber optic,79.7,Electronic check,6 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+490,2691-NZETQ,0.72,9,Month-to-month,Fiber optic,85.35,Electronic check,internet: Fiber optic; contract: Month-to-month; 9 months with us,no,yes
+491,7341-LXCAF,0.72,4,Month-to-month,Fiber optic,74.65,Electronic check,4 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+492,8414-MYSHR,0.72,5,Month-to-month,Fiber optic,91.4,Electronic check,5 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
+493,8443-ZRDBZ,0.72,4,Month-to-month,Fiber optic,76.05,Electronic check,4 months with us; contract: Month-to-month; internet: Fiber optic,no,yes
+494,6979-ZNSFF,0.72,8,Month-to-month,Fiber optic,87.05,Electronic check,internet: Fiber optic; contract: Month-to-month; 8 months with us,no,yes
+495,3992-YWPKO,0.72,6,Month-to-month,Fiber optic,109.9,Credit card (automatic),6 months with us; internet: Fiber optic; bill 110 USD,yes,yes
+496,7225-CBZPL,0.72,17,Month-to-month,Fiber optic,94.8,Electronic check,internet: Fiber optic; contract: Month-to-month; payment: Electronic check,no,no
+497,8242-SOQUO,0.72,5,Month-to-month,Fiber optic,84.7,Electronic check,5 months with us; internet: Fiber optic; contract: Month-to-month,no,no
+498,7249-WBIYX,0.72,10,Month-to-month,Fiber optic,85.6,Electronic check,internet: Fiber optic; contract: Month-to-month; 10 months with us,no,yes
+499,8348-HFYIV,0.72,2,Month-to-month,DSL,49.25,Electronic check,2 months with us; phone service: No; contract: Month-to-month,no,yes
+500,2074-GKOWZ,0.72,2,Month-to-month,Fiber optic,89.55,Bank transfer (automatic),2 months with us; internet: Fiber optic; contract: Month-to-month,no,yes
