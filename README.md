@@ -2,6 +2,16 @@
 
 **Predicting which telecom customers will leave and explaining why, using machine learning and business-first analytics.**
 
+## Case studies on this data
+
+| Case | The question | Delivered |
+|---|---|---|
+| [1. Who leaves, and where to act first](case_01_who_leaves/) | A marketing director with 26.5% churn: which groups get the retention budget? | [One-page note](case_01_who_leaves/note_one_page.md), tables with confidence intervals, Power BI build guide |
+| 2. Who to call first | A CRM team that can call 500 customers a month | In preparation |
+| 3. What an action changes | Did the retention offer reduce churn? | In preparation |
+
+*Short on time? The [one-page note of case 1](case_01_who_leaves/note_one_page.md) takes two minutes.*
+
 ## The business question
 
 In this dataset, 26.5% of the 7,043 customers of a telecom operator left (IBM sample data).

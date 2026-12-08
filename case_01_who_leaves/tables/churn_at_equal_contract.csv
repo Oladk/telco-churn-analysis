@@ -1,0 +1,34 @@
+Contract,dimension,group,customers,churn_rate
+Month-to-month,InternetService,DSL,1223,0.3222
+Month-to-month,InternetService,Fiber optic,2128,0.5461
+Month-to-month,InternetService,No,524,0.1889
+One year,InternetService,DSL,570,0.0930
+One year,InternetService,Fiber optic,539,0.1929
+One year,InternetService,No,364,0.0247
+Two year,InternetService,DSL,628,0.0191
+Two year,InternetService,Fiber optic,429,0.0723
+Two year,InternetService,No,638,0.0078
+Month-to-month,payment,Bank transfer (auto),589,0.3413
+Month-to-month,payment,Credit card (auto),543,0.3278
+Month-to-month,payment,Electronic check,1850,0.5373
+Month-to-month,payment,Mailed check,893,0.3158
+One year,payment,Bank transfer (auto),391,0.0972
+One year,payment,Credit card (auto),398,0.1030
+One year,payment,Electronic check,347,0.1844
+One year,payment,Mailed check,337,0.0682
+Two year,payment,Bank transfer (auto),564,0.0337
+Two year,payment,Credit card (auto),581,0.0224
+Two year,payment,Electronic check,168,0.0774
+Two year,payment,Mailed check,382,0.0079
+Month-to-month,tenure_band,0-12 months,1994,0.5135
+Month-to-month,tenure_band,13-24 months,737,0.3772
+Month-to-month,tenure_band,25-48 months,802,0.3292
+Month-to-month,tenure_band,49-72 months,342,0.2602
+One year,tenure_band,0-12 months,124,0.1048
+One year,tenure_band,13-24 months,197,0.0812
+One year,tenure_band,25-48 months,518,0.1062
+One year,tenure_band,49-72 months,634,0.1293
+Two year,tenure_band,0-12 months,68,0.0000
+Two year,tenure_band,13-24 months,90,0.0000
+Two year,tenure_band,25-48 months,274,0.0219
+Two year,tenure_band,49-72 months,1263,0.0333
