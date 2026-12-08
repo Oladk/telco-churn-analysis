@@ -6,11 +6,11 @@
 
 | Case | The question | Delivered |
 |---|---|---|
-| [1. Who leaves, and where to act first](case_01_who_leaves/) | A marketing director with 26.5% churn: which groups get the retention budget? | [One-page note](case_01_who_leaves/note_one_page.md), tables with confidence intervals, [Power BI page](case_01_who_leaves/dashboard/) |
+| [1. Who leaves, and where to act first](case_01_who_leaves/) | A marketing director with 26.5% churn: which groups get the retention budget? | [Note for the director](case_01_who_leaves/note_one_page.md) with the why behind each finding, tables with confidence intervals, [Power BI page](case_01_who_leaves/dashboard/) |
 | 2. Who to call first | A CRM team that can call 500 customers a month | In preparation |
 | 3. What an action changes | Did the retention offer reduce churn? | In preparation |
 
-*Short on time? The [one-page note of case 1](case_01_who_leaves/note_one_page.md) takes two minutes.*
+*Short on time? The [note of case 1](case_01_who_leaves/note_one_page.md) takes three minutes.*
 
 ## The business question
 

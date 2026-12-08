@@ -257,7 +257,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Electronic check payers leave the most'"
+                  "Value": "'Electronic check: mostly a profile marker'"
                 }
               }
             },
@@ -302,7 +302,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Churn rate. Red > 1.5x average, green < half'"
+                  "Value": "'At equal profile: 45%, others 36%'"
                 }
               }
             },

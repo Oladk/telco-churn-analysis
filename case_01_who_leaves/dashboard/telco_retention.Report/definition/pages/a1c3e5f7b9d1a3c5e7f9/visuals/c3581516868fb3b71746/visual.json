@@ -302,7 +302,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Month-to-month only: fiber 54.6%, DSL 32.2%'"
+                  "Value": "'Same bill (60-80 USD): fiber 59%, DSL 18%'"
                 }
               }
             },

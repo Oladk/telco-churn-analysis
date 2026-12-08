@@ -2,7 +2,8 @@
 
 Reads the raw IBM Telco file, checks it, cuts churn by group with a 95%
 confidence interval, compares groups at equal contract, and sizes the
-three priority groups. Every number in the case note comes from this script.
+three priority groups, then tests why these customers leave.
+Every number in the case note comes from this script.
 
 Run from the repository root:
     python case_01_who_leaves/diagnostic.py
@@ -146,6 +147,94 @@ print(f"Share of churners in their first 12 months: {(churners['tenure'] <= 12).
 print(f"Customers on 1- or 2-year contracts: {(~mtm).sum()}, churn {df.loc[~mtm, 'churn'].mean():.1%}")
 
 
+# 4b. Why do these customers leave? -----------------------------------------
+# Each finding above raises a "why". These checks test what the data can test.
+
+def at_equal_profile(data, flag, profile):
+    """Churn of the flagged customers against the others, with the others
+    reweighted to the same profile mix (same cells of `profile`).
+    Cells where one side is empty are left out; coverage says how many
+    flagged customers were kept."""
+    cells = data.groupby(profile + [flag], observed=True)["churn"].agg(["size", "mean"]).unstack(flag).dropna()
+    weight = cells[("size", True)]
+    flagged = (cells[("mean", True)] * weight).sum() / weight.sum()
+    others = (cells[("mean", False)] * weight).sum() / weight.sum()
+    return flagged, others, int(weight.sum()), int(data[flag].sum())
+
+
+df["n_protection"] = (df[PROTECTION] == "Yes").sum(axis=1)
+df["is_fiber"] = fiber
+df["is_e_check"] = e_check
+why = []
+
+# Why 1: when, inside the first year, do customers leave?
+# For a customer who left, tenure is the number of months they stayed.
+first_year_leavers = churners[churners["tenure"] <= 12]
+for months in (1, 2, 6):
+    share = (first_year_leavers["tenure"] <= months).mean()
+    why.append(("first-year leavers gone by month", months, share, len(first_year_leavers)))
+    print(f"First-year leavers who left by month {months}: {share:.1%} of {len(first_year_leavers)}")
+
+# Why 2: is fiber churn about the size of the bill?
+mtm_internet = df[mtm & df["InternetService"].isin(["Fiber optic", "DSL"])]
+same_bill = mtm_internet[mtm_internet["MonthlyCharges"].between(60, 80)]
+same_bill_table = churn_table(same_bill, "InternetService")
+print("\nMonth-to-month customers with a bill of 60 to 80 USD:")
+print(same_bill_table.to_string(index=False, float_format=lambda x: f"{x:.3f}"))
+for _, row in same_bill_table.iterrows():
+    why.append(("MTM churn at a 60-80 USD bill", row["group"], row["churn_rate"], row["customers"]))
+
+df["bill_band"] = pd.cut(df["MonthlyCharges"], bins=[60, 70, 80, 90, 100, 120],
+                         labels=["60-70", "70-80", "80-90", "90-100", "100-120"])
+fiber_by_bill = df[mtm & fiber].groupby("bill_band", observed=True)["churn"].agg(customers="size", churn_rate="mean")
+print("\nMonth-to-month fiber customers, churn by monthly bill:")
+print(fiber_by_bill.to_string(float_format=lambda x: f"{x:.3f}"))
+for band, row in fiber_by_bill.iterrows():
+    why.append(("MTM fiber churn by bill (USD)", band, row["churn_rate"], row["customers"]))
+
+with_internet = df[df["InternetService"] != "No"]
+f_rate, d_rate, kept, total = at_equal_profile(
+    with_internet, "is_fiber", ["Contract", "tenure_band", "n_protection", "is_e_check"])
+print(f"\nFiber at equal contract, tenure, options and payment: {f_rate:.1%} against {d_rate:.1%} for DSL "
+      f"({kept} of {total} fiber customers compared)")
+why += [("fiber vs DSL at equal profile", "fiber", f_rate, kept), ("fiber vs DSL at equal profile", "DSL", d_rate, kept)]
+
+# Why 3: do protection and support options go with staying, at equal tenure?
+options = df[mtm & fiber].groupby(["tenure_band", "n_protection"], observed=True)["churn"].agg(
+    customers="size", churn_rate="mean").reset_index()
+print("\nMonth-to-month fiber customers, churn by number of protection options:")
+print(options.pivot(index="tenure_band", columns="n_protection", values="churn_rate").to_string(float_format=lambda x: f"{x:.2f}"))
+for _, row in options[options["tenure_band"] == "0-12 months"].iterrows():
+    why.append(("MTM fiber, first year, churn by number of options", row["n_protection"], row["churn_rate"], row["customers"]))
+for option in ["TechSupport", "OnlineSecurity"]:
+    t = df[mtm & fiber].groupby(["tenure_band", option], observed=True)["churn"].agg(customers="size", churn_rate="mean")
+    for (band, answer), row in t.iterrows():
+        why.append((f"MTM fiber churn, {option}", f"{band}, {answer}", row["churn_rate"], row["customers"]))
+
+# Why 4: is electronic check a cause or a marker of a profile?
+mtm_profile = df[mtm].groupby(e_check[mtm]).agg(
+    fiber_share=("is_fiber", "mean"), senior_share=("SeniorCitizen", "mean"))
+print("\nMonth-to-month customers, profile by payment (True = electronic check):")
+print(mtm_profile.to_string(float_format=lambda x: f"{x:.3f}"))
+raw = df.groupby("is_e_check")["churn"].mean()
+print(f"Electronic check, all customers: {raw[True]:.1%} against {raw[False]:.1%} for the other methods")
+e_rate, o_rate, kept, total = at_equal_profile(df, "is_e_check", ["Contract", "InternetService", "tenure_band"])
+print(f"Electronic check at equal contract, service and tenure: {e_rate:.1%} against {o_rate:.1%} "
+      f"({kept} of {total} e-check customers compared)")
+why += [("e-check vs others at equal profile", "electronic check", e_rate, kept),
+        ("e-check vs others at equal profile", "other methods", o_rate, kept)]
+core = df[mtm & fiber & first_year]
+core_rates = core.groupby("is_e_check")["churn"].agg(customers="size", churn_rate="mean")
+print("Month-to-month fiber customers in their first year, by payment (True = electronic check):")
+print(core_rates.to_string(float_format=lambda x: f"{x:.3f}"))
+for flag, row in core_rates.iterrows():
+    why.append(("MTM fiber, first year, by payment", "electronic check" if flag else "other methods",
+                row["churn_rate"], row["customers"]))
+
+pd.DataFrame(why, columns=["check", "group", "value", "customers"]).to_csv(
+    TAB / "why_checks.csv", index=False, float_format="%.4f")
+
+
 # 5. Figures -----------------------------------------------------------------
 
 def clean_axes(ax):
@@ -155,7 +244,8 @@ def clean_axes(ax):
     ax.set_xticks([])
 
 
-def bar_chart(table, colours, title, filename, order=None):
+def bar_chart(table, colours, title, filename, order=None,
+              note="IBM Telco sample, 7,043 customers.", show_overall=True):
     t = table.set_index("group").loc[order] if order else table.set_index("group")
     fig, ax = plt.subplots(figsize=(8, 0.6 * len(t) + 1.4))
     y = np.arange(len(t))[::-1]
@@ -163,14 +253,15 @@ def bar_chart(table, colours, title, filename, order=None):
     ax.barh(y, t["churn_rate"], color=colours, height=0.6, xerr=errors, ecolor="#555555", capsize=3)
     for yi, (label, row) in zip(y, t.iterrows()):
         ax.text(row["ci_high"] + 0.01, yi, f"{row['churn_rate']:.1%}  (n = {row['customers']:,})", va="center", fontsize=10)
-    ax.axvline(overall, color="#333333", linestyle=":", linewidth=1)
-    ax.text(overall, -0.75, f" overall {overall:.1%}", fontsize=9, color="#333333")
+    if show_overall:
+        ax.axvline(overall, color="#333333", linestyle=":", linewidth=1)
+        ax.text(overall, -0.75, f" overall {overall:.1%}", fontsize=9, color="#333333")
     ax.set_yticks(y)
     ax.set_yticklabels(t.index)
     ax.set_xlim(0, max(t["ci_high"]) + 0.25)
     clean_axes(ax)
     ax.set_title(title, loc="left", fontsize=12, fontweight="bold")
-    fig.text(0.01, 0.01, "Bars: churn rate. Lines: 95% confidence interval. IBM Telco sample, 7,043 customers.", fontsize=8, color="#555555")
+    fig.text(0.01, 0.01, f"Bars: churn rate. Lines: 95% confidence interval. {note}", fontsize=8, color="#555555")
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     fig.savefig(FIG / filename, dpi=150)
     plt.close(fig)
@@ -237,6 +328,32 @@ fig.text(0.01, 0.01, "Groups are mutually exclusive. MTM = month-to-month contra
 fig.tight_layout(rect=(0, 0.05, 1, 1))
 fig.savefig(FIG / "05_priority_groups.png", dpi=150)
 plt.close(fig)
+
+# When first-year leavers go: departures by month of tenure.
+counts = first_year_leavers["tenure"].value_counts().reindex(range(1, 13), fill_value=0)
+fig, ax = plt.subplots(figsize=(8, 3.4))
+ax.bar(counts.index, counts.values, color=[RED if m <= 2 else GREY for m in counts.index], width=0.7)
+for m, c in counts.items():
+    ax.text(m, c + 5, str(c), ha="center", fontsize=9)
+ax.set_xticks(counts.index)
+ax.set_xlabel("Months stayed before leaving")
+ax.set_yticks([])
+for side in ("top", "right", "left"):
+    ax.spines[side].set_visible(False)
+by_two = (first_year_leavers["tenure"] <= 2).mean()
+ax.set_title(f"Half of first-year leavers go within 2 months ({by_two:.0%})", loc="left", fontsize=12, fontweight="bold")
+fig.text(0.01, 0.01, f"Departures among customers who left in their first year (n = {len(first_year_leavers):,}). IBM Telco sample.",
+         fontsize=8, color="#555555")
+fig.tight_layout(rect=(0, 0.05, 1, 1))
+fig.savefig(FIG / "07_when_first_year_leavers_go.png", dpi=150)
+plt.close(fig)
+
+# Fiber against DSL at the same monthly bill.
+bar_chart(same_bill_table, [RED, GREY],
+          "At the same bill (60 to 80 USD), fiber customers leave 3x more",
+          "08_fiber_at_same_bill.png", ["Fiber optic", "DSL"],
+          note="Month-to-month customers with a monthly bill of 60 to 80 USD. IBM Telco sample.",
+          show_overall=False)
 
 
 # 6. Flat file for the Power BI page -----------------------------------------

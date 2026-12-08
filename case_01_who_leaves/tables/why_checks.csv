@@ -1,0 +1,38 @@
+check,group,value,customers
+first-year leavers gone by month,1,0.3664,1037.0000
+first-year leavers gone by month,2,0.4851,1037.0000
+first-year leavers gone by month,6,0.7560,1037.0000
+MTM churn at a 60-80 USD bill,DSL,0.1777,242.0000
+MTM churn at a 60-80 USD bill,Fiber optic,0.5870,678.0000
+MTM fiber churn by bill (USD),60-70,0.6306,111.0000
+MTM fiber churn by bill (USD),70-80,0.5785,567.0000
+MTM fiber churn by bill (USD),80-90,0.5345,595.0000
+MTM fiber churn by bill (USD),90-100,0.5348,531.0000
+MTM fiber churn by bill (USD),100-120,0.5000,324.0000
+fiber vs DSL at equal profile,fiber,0.4202,3082.0000
+fiber vs DSL at equal profile,DSL,0.2453,3082.0000
+"MTM fiber, first year, churn by number of options",0,0.7360,519.0000
+"MTM fiber, first year, churn by number of options",1,0.6621,293.0000
+"MTM fiber, first year, churn by number of options",2,0.6429,84.0000
+"MTM fiber, first year, churn by number of options",3,0.6111,18.0000
+"MTM fiber, first year, churn by number of options",4,1.0000,2.0000
+"MTM fiber churn, TechSupport","0-12 months, No",0.7107,833.0000
+"MTM fiber churn, TechSupport","0-12 months, Yes",0.6145,83.0000
+"MTM fiber churn, TechSupport","13-24 months, No",0.5241,353.0000
+"MTM fiber churn, TechSupport","13-24 months, Yes",0.4167,72.0000
+"MTM fiber churn, TechSupport","25-48 months, No",0.4593,405.0000
+"MTM fiber churn, TechSupport","25-48 months, Yes",0.3448,116.0000
+"MTM fiber churn, TechSupport","49-72 months, No",0.3415,205.0000
+"MTM fiber churn, TechSupport","49-72 months, Yes",0.1311,61.0000
+"MTM fiber churn, OnlineSecurity","0-12 months, No",0.7188,832.0000
+"MTM fiber churn, OnlineSecurity","0-12 months, Yes",0.5357,84.0000
+"MTM fiber churn, OnlineSecurity","13-24 months, No",0.5216,347.0000
+"MTM fiber churn, OnlineSecurity","13-24 months, Yes",0.4359,78.0000
+"MTM fiber churn, OnlineSecurity","25-48 months, No",0.4563,412.0000
+"MTM fiber churn, OnlineSecurity","25-48 months, Yes",0.3486,109.0000
+"MTM fiber churn, OnlineSecurity","49-72 months, No",0.3497,183.0000
+"MTM fiber churn, OnlineSecurity","49-72 months, Yes",0.1687,83.0000
+e-check vs others at equal profile,electronic check,0.4530,2364.0000
+e-check vs others at equal profile,other methods,0.3610,2364.0000
+"MTM fiber, first year, by payment",other methods,0.6807,285.0000
+"MTM fiber, first year, by payment",electronic check,0.7116,631.0000
