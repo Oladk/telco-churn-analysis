@@ -26,7 +26,7 @@
 2. **Cut churn by group**, with the number of customers and a 95% confidence interval for each rate, so a small group cannot look more certain than it is.
 3. **Compare at equal profile.** Fiber customers are more often on month-to-month contracts, so fiber is compared with DSL inside each contract type. The same check is done for payment method and tenure.
 4. **Size the groups to treat.** Three groups that do not overlap, so their sizes add up. For each: customers, churn rate, departures, share of all departures, monthly revenue lost.
-5. **Ask why, and test what the data can test.** When do first-year customers leave? Is fiber churn about the size of the bill? Do protection options go with staying at equal tenure? Is electronic check a cause or a marker of a profile? Each answer compares customers at equal profile: the others are reweighted to the same mix of contract, service and tenure.
+5. **Ask why, and test what the data can test.** When do first-year customers leave? Is fiber churn about the service or its price? Do protection options go with staying at equal tenure? Is electronic check a cause or a marker of a profile? Each answer compares customers at equal profile: the others are reweighted to the same mix of contract, service and tenure.
 6. **Say "goes with", never "causes".** A snapshot cannot show cause. The checks rule out some explanations; they cannot prove the others.
 
 ## Results
@@ -38,21 +38,21 @@
 | Fiber, at equal contract | month-to-month: 54.6% fiber against 32.2% DSL |
 | Electronic check | 45.3% churn (n = 2,365); month-to-month: 53.7% against 32% to 34% |
 | Three priority groups | 2,128 customers (30% of the base), 62% of departures, 72% of monthly revenue lost |
-| Highest-risk group | 377 customers, 74.5% churn |
+| Highest-risk group | 519 month-to-month fiber customers in their first year with no protection option, 73.6% churn |
 
 **Why they leave**
 
 | Question | Answer |
 |---|---|
-| When do first-year leavers go? | 37% after one month, 49% within two months, 76% within six |
-| Is fiber churn about the bill? | No. At the same bill (60 to 80 USD), month-to-month: fiber 58.7%, DSL 17.8%. At equal contract, tenure, options and payment: 42% against 25% |
+| When do first-year leavers go? | Early. Churn is 62% in the first month, 32.5% at month 12. 49% of first-year leavers go within two months |
+| Is fiber churn about the service or the price? | Cannot be told apart. At equal contract, tenure, options and payment: 42% against 25% for DSL. For the same package, fiber costs about 25 USD more a month |
 | Do protection options go with staying? | Yes, at equal tenure. Month-to-month fiber, first year: 74% with no option, 64% with two |
-| Is electronic check a lever? | Mostly a marker. Gap of 28 points overall, 9 points at equal contract, service and tenure, 3 points among month-to-month fiber customers in their first year |
+| Is electronic check a lever? | Mostly a marker. Gap of 28 points overall, 9 points at equal contract, service, tenure and options, 3 points among month-to-month fiber customers in their first year |
 
 ![Churn by contract](figures/01_churn_by_contract.png)
 ![Fiber at equal contract](figures/04_fiber_at_equal_contract.png)
 ![When first-year leavers go](figures/07_when_first_year_leavers_go.png)
-![Fiber at the same bill](figures/08_fiber_at_same_bill.png)
+![Fiber price for the same options](figures/08_fiber_price_for_same_options.png)
 
 **The Power BI page for the director:**
 
@@ -80,6 +80,6 @@ Run it from the repository root. It reads `data/raw/telco_churn_brut.csv` and re
 
 ## Limits
 
-- One snapshot: we know who left and how many months they stayed, not the calendar date.
+- One snapshot: the source counts customers who left within the last month. 26.5% in one month is far above real operators, so the rates compare groups; they are not a forecast.
 - Association, not cause.
 - Public North American sample data, in US dollars. The method carries over to an African operator; the numbers do not.

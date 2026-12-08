@@ -105,15 +105,17 @@ fiber = df["InternetService"] == "Fiber optic"
 first_year = df["tenure"] <= 12
 e_check = df["PaymentMethod"] == "Electronic check"
 
-group_1 = mtm & fiber & first_year & e_check & df["no_protection"]
+# Group 1 uses "no protection option" only: electronic check turned out to be a marker,
+# not a lever (see 4b), and the first action offers an option.
+group_1 = mtm & fiber & first_year & df["no_protection"]
 group_2 = mtm & fiber & first_year & ~group_1
 group_3 = mtm & fiber & ~first_year
 
 df["priority_group"] = "Other customers"
 df.loc[mtm & ~fiber & first_year, "priority_group"] = "Next in line: month-to-month, not fiber, first year"
 df.loc[group_3, "priority_group"] = "3. Month-to-month fiber, after first year"
-df.loc[group_2, "priority_group"] = "2. Month-to-month fiber, first year, other"
-df.loc[group_1, "priority_group"] = "1. Highest risk: month-to-month fiber, first year, e-check, no protection"
+df.loc[group_2, "priority_group"] = "2. Month-to-month fiber, first year, with an option"
+df.loc[group_1, "priority_group"] = "1. Highest risk: month-to-month fiber, first year, no protection option"
 
 all_churners = df["churn"].sum()
 monthly_revenue_lost = df.loc[df["churn"] == 1, "MonthlyCharges"].sum()
@@ -174,15 +176,28 @@ for months in (1, 2, 6):
     share = (first_year_leavers["tenure"] <= months).mean()
     why.append(("first-year leavers gone by month", months, share, len(first_year_leavers)))
     print(f"First-year leavers who left by month {months}: {share:.1%} of {len(first_year_leavers)}")
+# Rates do not depend on how many customers joined each month, unlike the shares above.
+for month in (1, 12):
+    rate = df.loc[df["tenure"] == month, "churn"].mean()
+    why.append(("churn rate of customers at this tenure (months)", month, rate, int((df["tenure"] == month).sum())))
+    print(f"Churn rate of customers with {month} month(s) of tenure: {rate:.1%}")
 
-# Why 2: is fiber churn about the size of the bill?
-mtm_internet = df[mtm & df["InternetService"].isin(["Fiber optic", "DSL"])]
-same_bill = mtm_internet[mtm_internet["MonthlyCharges"].between(60, 80)]
-same_bill_table = churn_table(same_bill, "InternetService")
-print("\nMonth-to-month customers with a bill of 60 to 80 USD:")
-print(same_bill_table.to_string(index=False, float_format=lambda x: f"{x:.3f}"))
-for _, row in same_bill_table.iterrows():
-    why.append(("MTM churn at a 60-80 USD bill", row["group"], row["churn_rate"], row["customers"]))
+# Why 2: is fiber churn about the service or about its price?
+# In this file the bill is set by the package (options, streaming, phone lines):
+# two customers with the same package pay almost the same bill.
+streaming = (df[["StreamingTV", "StreamingMovies"]] == "Yes").sum(axis=1)
+df["package"] = df["n_protection"].astype(str) + "-" + streaming.astype(str) + "-" + df["MultipleLines"]
+internet_mtm = df[mtm & df["InternetService"].isin(["Fiber optic", "DSL"])]
+spread = internet_mtm.groupby(["InternetService", "package"])["MonthlyCharges"].std().median()
+price = internet_mtm.groupby(["package", "InternetService"])["MonthlyCharges"].mean().unstack().dropna()
+premium = (price["Fiber optic"] - price["DSL"]).median()
+print(f"\nSpread of the bill inside one package: {spread:.2f} USD (median standard deviation)")
+print(f"Fiber against DSL for the same package: {premium:.1f} USD more a month (median over {len(price)} packages)")
+why += [("bill spread inside one package (USD)", "median std", spread, len(internet_mtm)),
+        ("fiber premium over DSL for the same package (USD)", "median", premium, len(price))]
+bill_by_options = internet_mtm.groupby(["n_protection", "InternetService"])["MonthlyCharges"].mean().unstack()
+print("Month-to-month customers, mean bill by number of protection options:")
+print(bill_by_options.to_string(float_format=lambda x: f"{x:.1f}"))
 
 df["bill_band"] = pd.cut(df["MonthlyCharges"], bins=[60, 70, 80, 90, 100, 120],
                          labels=["60-70", "70-80", "80-90", "90-100", "100-120"])
@@ -218,8 +233,9 @@ print("\nMonth-to-month customers, profile by payment (True = electronic check):
 print(mtm_profile.to_string(float_format=lambda x: f"{x:.3f}"))
 raw = df.groupby("is_e_check")["churn"].mean()
 print(f"Electronic check, all customers: {raw[True]:.1%} against {raw[False]:.1%} for the other methods")
-e_rate, o_rate, kept, total = at_equal_profile(df, "is_e_check", ["Contract", "InternetService", "tenure_band"])
-print(f"Electronic check at equal contract, service and tenure: {e_rate:.1%} against {o_rate:.1%} "
+e_rate, o_rate, kept, total = at_equal_profile(
+    df, "is_e_check", ["Contract", "InternetService", "tenure_band", "n_protection"])
+print(f"Electronic check at equal contract, service, tenure and options: {e_rate:.1%} against {o_rate:.1%} "
       f"({kept} of {total} e-check customers compared)")
 why += [("e-check vs others at equal profile", "electronic check", e_rate, kept),
         ("e-check vs others at equal profile", "other methods", o_rate, kept)]
@@ -305,13 +321,13 @@ plt.close(fig)
 
 # Priority groups: share of the base against share of departures.
 p = priority.set_index("priority_group").loc[[
-    "1. Highest risk: month-to-month fiber, first year, e-check, no protection",
-    "2. Month-to-month fiber, first year, other",
+    "1. Highest risk: month-to-month fiber, first year, no protection option",
+    "2. Month-to-month fiber, first year, with an option",
     "3. Month-to-month fiber, after first year",
     "Next in line: month-to-month, not fiber, first year",
     "Other customers",
 ]]
-labels = ["1. Highest risk", "2. MTM fiber, first year", "3. MTM fiber, after year 1", "Next: MTM non-fiber, year 1", "All other customers"]
+labels = ["1. MTM fiber, year 1, no option", "2. MTM fiber, year 1, an option", "3. MTM fiber, after year 1", "Next: MTM non-fiber, year 1", "All other customers"]
 fig, ax = plt.subplots(figsize=(8, 3.8))
 y = np.arange(len(p))[::-1]
 ax.barh(y + 0.18, p["share_of_customers"], height=0.34, color=GREY, label="Share of customers")
@@ -323,7 +339,7 @@ ax.set_yticks(y)
 ax.set_yticklabels(labels)
 ax.set_xlim(0, 0.75)
 clean_axes(ax)
-ax.set_title("Three groups hold 30% of customers and 62% of departures", loc="left", fontsize=12, fontweight="bold")
+ax.set_title("Three groups hold 30% of customers and 62% of departures", loc="left", fontsize=11, fontweight="bold")
 fig.text(0.01, 0.01, "Groups are mutually exclusive. MTM = month-to-month contract. IBM Telco sample.", fontsize=8, color="#555555")
 fig.tight_layout(rect=(0, 0.05, 1, 1))
 fig.savefig(FIG / "05_priority_groups.png", dpi=150)
@@ -348,12 +364,26 @@ fig.tight_layout(rect=(0, 0.05, 1, 1))
 fig.savefig(FIG / "07_when_first_year_leavers_go.png", dpi=150)
 plt.close(fig)
 
-# Fiber against DSL at the same monthly bill.
-bar_chart(same_bill_table, [RED, GREY],
-          "At the same bill (60 to 80 USD), fiber customers leave 3x more",
-          "08_fiber_at_same_bill.png", ["Fiber optic", "DSL"],
-          note="Month-to-month customers with a monthly bill of 60 to 80 USD. IBM Telco sample.",
-          show_overall=False)
+# For the same options, fiber costs more than DSL.
+fig, ax = plt.subplots(figsize=(8, 3.4))
+x = np.arange(len(bill_by_options))
+for offset, service, colour in [(-0.2, "Fiber optic", RED), (0.2, "DSL", GREY)]:
+    bills = bill_by_options[service]
+    ax.bar(x + offset, bills, width=0.38, color=colour, label=service)
+    for xi, b in zip(x + offset, bills):
+        ax.text(xi, b + 1.5, f"{b:.0f}", ha="center", fontsize=9)
+ax.set_xticks(x)
+ax.set_xticklabels([str(n) for n in bill_by_options.index])
+ax.set_xlabel("Number of protection and support options")
+ax.set_yticks([])
+for side in ("top", "right", "left"):
+    ax.spines[side].set_visible(False)
+ax.legend(frameon=False)
+ax.set_title(f"For the same package, fiber costs about {premium:.0f} USD more a month", loc="left", fontsize=12, fontweight="bold")
+fig.text(0.01, 0.01, "Mean monthly bill (USD), month-to-month customers. IBM Telco sample.", fontsize=8, color="#555555")
+fig.tight_layout(rect=(0, 0.05, 1, 1))
+fig.savefig(FIG / "08_fiber_price_for_same_options.png", dpi=150)
+plt.close(fig)
 
 
 # 6. Flat file for the Power BI page -----------------------------------------
@@ -362,8 +392,8 @@ bar_chart(same_bill_table, [RED, GREY],
 df["contract_order"] = df["Contract"].map({"Month-to-month": 1, "One year": 2, "Two year": 3})
 df["tenure_order"] = df["tenure_band"].cat.codes + 1
 df["group_label"] = df["priority_group"].map({
-    "1. Highest risk: month-to-month fiber, first year, e-check, no protection": "1. Highest risk: MTM fiber, year 1, e-check, no option",
-    "2. Month-to-month fiber, first year, other": "2. Other MTM fiber, year 1",
+    "1. Highest risk: month-to-month fiber, first year, no protection option": "1. Highest risk: MTM fiber, year 1, no option",
+    "2. Month-to-month fiber, first year, with an option": "2. MTM fiber, year 1, with an option",
     "3. Month-to-month fiber, after first year": "3. MTM fiber, after year 1",
     "Next in line: month-to-month, not fiber, first year": "Next: MTM not fiber, year 1",
     "Other customers": "All other customers",

@@ -302,7 +302,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'At equal profile: 45%, others 36%'"
+                  "Value": "'At equal profile: 45.3%, others 36.5%'"
                 }
               }
             },
