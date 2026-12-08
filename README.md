@@ -4,36 +4,43 @@
 
 ## The business question
 
-A telecom operator loses between 3% and 6% of its subscriber base every month.
-Each lost customer cost $15–25 to acquire and represents $168 in lifetime value destroyed.
-Replacing them costs 5 to 8 times more than retaining them.
+In this dataset, 26.5% of the 7,043 customers of a telecom operator left (IBM sample data).
+The retention team cannot call everyone. It needs to know who is most likely to leave,
+and why, to justify a retention budget in front of a Director.
 
-This project builds an early-warning system that identifies at-risk customers
-60–90 days before they churn : with enough explainability to justify
-a retention budget in front of a Director.
+This project ranks customers by churn risk and explains each score.
+The data is a snapshot: it says who left, not when, so the model ranks risk; it does not predict a date.
 
 ## Key findings
 
 | Finding | Detail | Business implication |
 |---|---|---|
-| Contract type dominates | Month-to-month customers churn at 42% vs 3% for 2-year contracts | Converting MTM → annual is itself a retention intervention |
+| Contract type dominates | Month-to-month customers churn at 42.7% vs 2.8% for 2-year contracts | Converting MTM → annual is itself a retention intervention |
 | The fiber optic paradox | Premium internet customers churn at 41.9% : highest of any segment | High-value customers have high expectations; proactive support is non-negotiable |
-| Streaming-only customers | 62% churn rate, higher than customers with zero add-ons | Entertainment without structural dependency = false retention |
-| Maximum risk segment | MTM + Fiber + no support add-ons + electronic check + tenure ≤12m = **74.5% churn** | Actionable without ML, these customers can be called tomorrow |
+| Streaming-only customers | 62.0% churn rate (574 customers), higher than customers with zero add-ons | Entertainment without structural dependency = false retention |
+| Maximum risk segment | MTM + Fiber + no support add-ons + electronic check + tenure ≤12m = **74.5% churn** (377 customers) | Actionable without ML, these customers can be called tomorrow |
 | Best engineered feature | `charge_per_tenure` (monthly cost ÷ relationship duration) ranked #2 in SHAP | Customers who pay a lot before feeling the value are the most volatile |
 
 ## Model performance
 
-| Model | AUC-ROC | Recall (churners) | Threshold |
-|---|---|---|---|
-| Dummy baseline | 0.500 | 0% | - |
-| Logistic Regression | ~0.84 | - | 0.50 |
-| **XGBoost + SMOTE** | **~0.86** | **93%** | **optimized (F2)** |
+Figures on the test set (1,409 customers), as saved in [`outputs/models/model_metadata.csv`](outputs/models/model_metadata.csv).
 
-**Why 93% recall and not higher precision?**  
-Retaining a customer costs ~$4. A missed churner costs ~$168 in lost lifetime value.  
-The threshold was optimized using F2-score (recall weighted 2× over precision)  
-because the asymmetry in costs justifies accepting false positives to avoid false negatives.
+| Model | AUC-ROC | Recall (churners) | Precision | Threshold |
+|---|---|---|---|---|
+| Dummy baseline | 0.500 | 0% | - | - |
+| Logistic Regression | computed in notebook 04, not saved | - | - | 0.50 |
+| **XGBoost + SMOTE** | **0.833** | **92.8%** | **41.7%** | **0.11** |
+
+**Why so many alerts?** The threshold maximises the F2-score, which weights recall twice as much as precision.
+The assumption behind it: a retention offer costs about $4 and a lost customer about $168 of lifetime value.
+These two amounts are assumptions, not data from the operator.
+
+**What to read with care.**
+- The threshold was chosen on the test set itself, so the recall above is optimistic.
+- 0.11 sits at the lower edge of the thresholds searched (0.10 to 0.89).
+- A threshold of 0.11 flags many customers; a real team would set it from its call capacity.
+
+These three points are fixed in case 2 of the planned retention series (separate validation set, threshold set by call capacity, logistic regression saved as the reference).
 
 ## Project architecture
 
@@ -42,9 +49,9 @@ telco-churn-analysis/
 │
 ├── data/
 │   ├── raw
-│   │   └──telco_churn_raw.csv          # Original IBM dataset (unmodified)
+│   │   └──telco_churn_brut.csv         # Original IBM dataset (unmodified)
 │   └── processed
-│       ├── telco_churn_clean.csv        # After Phase 1 cleaning
+│       ├── telco_churn_propre.csv       # After Phase 1 cleaning
 │       ├── telco_churn_model_ready.csv  # After Phase 3 feature engineering
 │       └── feature_list.txt             # Feature names for SHAP consistency
 │
@@ -79,12 +86,13 @@ telco-churn-analysis/
 │   ├── shap_explainer.pkl
 │   └── model_metadata.csv
 │
-├── reports/                         # Power BI dashboard assets
+├── reports/
+│   └── africa_market_limitations.md
 ├── requirements.txt
 └── README.md
 ```
 
-## Five-phase methodology
+## Methodology
 
 ### Phase 1 : Data loading & quality audit
 
@@ -112,10 +120,10 @@ telco-churn-analysis/
 - SHAP explainability: every prediction traceable to individual feature contributions
 - Alert prioritization: predictions ranked by `churn_probability × monthly_charges`
 
-### Phase 5 : Storytelling
+### Phase 5 : Limits
 
-- Power BI dashboard structured around 5 Director-level questions
-- Dataset limitations documented for African telecom context
+- Dataset limitations documented for the African telecom context (below)
+- A Power BI dashboard is planned in case 1 of the retention series; it is not in this repository yet
 
 ## Critical limitation: African market validity
 
@@ -158,7 +166,6 @@ pip install -r requirements.txt
 | Modeling | scikit-learn, XGBoost |
 | Class imbalance | imbalanced-learn (SMOTE) |
 | Explainability | SHAP |
-| Dashboard | Power BI |
 | Environment | Python 3.10+, VS Code |
 
 ## About this project
