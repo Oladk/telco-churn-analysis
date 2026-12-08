@@ -1,0 +1,121 @@
+table customers
+
+	measure Customers = COUNTROWS(customers)
+		formatString: #,0
+
+	measure Departures = SUM(customers[churn])
+		formatString: #,0
+
+	measure 'Churn rate' = DIVIDE([Departures], [Customers])
+		formatString: 0.0%
+
+	measure 'Average churn' = CALCULATE([Churn rate], ALL(customers))
+		formatString: 0.0%
+
+	measure 'Share of departures' = DIVIDE([Departures], CALCULATE([Departures], ALL(customers)))
+		formatString: 0.0%
+
+	measure 'Share of customers' = DIVIDE([Customers], CALCULATE([Customers], ALL(customers)))
+		formatString: 0.0%
+
+	measure 'Monthly revenue lost' = CALCULATE(SUM(customers[MonthlyCharges]), customers[churn] = 1)
+		formatString: #,0
+
+	measure 'Departures in groups 1 to 3' = CALCULATE([Share of departures], customers[group_order] <= 3)
+		formatString: 0.0%
+
+	measure 'Color churn' = VAR churnRate = [Churn rate] VAR avgRate = [Average churn] RETURN SWITCH(TRUE(), churnRate > 1.5 * avgRate, "#C8323F", churnRate < 0.5 * avgRate, "#2A9D8F", "#C7CCD3")
+
+	column customerID
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: customerID
+
+	column Contract
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Contract
+		sortByColumn: contract_order
+
+	column contract_order
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: contract_order
+
+	column tenure
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: tenure
+
+	column tenure_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: tenure_band
+		sortByColumn: tenure_order
+
+	column tenure_order
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: tenure_order
+
+	column InternetService
+		dataType: string
+		summarizeBy: none
+		sourceColumn: InternetService
+
+	column payment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: payment
+
+	column no_protection
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: no_protection
+
+	column SeniorCitizen
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: SeniorCitizen
+
+	column MonthlyCharges
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: MonthlyCharges
+
+	column priority_group
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: priority_group
+
+	column group_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: group_label
+		sortByColumn: group_order
+
+	column group_order
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: group_order
+
+	column churn
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: churn
+
+	partition customers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "telco_customers.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"customerID", type text}, {"Contract", type text}, {"contract_order", Int64.Type}, {"tenure", Int64.Type}, {"tenure_band", type text}, {"tenure_order", Int64.Type}, {"InternetService", type text}, {"payment", type text}, {"no_protection", type logical}, {"SeniorCitizen", Int64.Type}, {"MonthlyCharges", type number}, {"priority_group", type text}, {"group_label", type text}, {"group_order", Int64.Type}, {"churn", Int64.Type}}, "en-US")
+				in
+				    Typed

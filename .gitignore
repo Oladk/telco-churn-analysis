@@ -18,3 +18,7 @@ Thumbs.db
 
 # Données sensibles (jamais de vraies données clients)
 # data/*.csv  ? on garde les CSV publics IBM, pas de problème
+
+# Power BI local cache
+case_*/dashboard/**/.pbi/cache.abf
+case_*/dashboard/**/.pbi/localSettings.json

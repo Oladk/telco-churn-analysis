@@ -18,11 +18,11 @@ ROOT = Path(__file__).resolve().parent.parent
 CASE = ROOT / "case_01_who_leaves"
 FIG = CASE / "figures"
 TAB = CASE / "tables"
-PBI = CASE / "powerbi"
+PBI = CASE / "dashboard"
 for folder in (FIG, TAB, PBI):
     folder.mkdir(exist_ok=True)
 
-RED, GREY, GREEN = "#C0392B", "#9E9E9E", "#2E7D32"
+RED, GREY, GREEN = "#C8323F", "#B8BEC6", "#2A9D8F"
 PROTECTION = ["OnlineSecurity", "OnlineBackup", "DeviceProtection", "TechSupport"]
 
 
@@ -241,7 +241,22 @@ plt.close(fig)
 
 # 6. Flat file for the Power BI page -----------------------------------------
 
-columns = ["customerID", "Contract", "tenure", "tenure_band", "InternetService", "PaymentMethod",
-           "no_protection", "SeniorCitizen", "MonthlyCharges", "priority_group", "churn"]
-df[columns].to_csv(PBI / "telco_customers.csv", index=False)
+# Short labels and sort keys, so the report shows groups in a sensible order.
+df["contract_order"] = df["Contract"].map({"Month-to-month": 1, "One year": 2, "Two year": 3})
+df["tenure_order"] = df["tenure_band"].cat.codes + 1
+df["group_label"] = df["priority_group"].map({
+    "1. Highest risk: month-to-month fiber, first year, e-check, no protection": "1. Highest risk: MTM fiber, year 1, e-check, no option",
+    "2. Month-to-month fiber, first year, other": "2. Other MTM fiber, year 1",
+    "3. Month-to-month fiber, after first year": "3. MTM fiber, after year 1",
+    "Next in line: month-to-month, not fiber, first year": "Next: MTM not fiber, year 1",
+    "Other customers": "All other customers",
+})
+df["group_order"] = df["group_label"].str[0].map({"1": 1, "2": 2, "3": 3, "N": 4, "A": 5})
+
+columns = ["customerID", "Contract", "contract_order", "tenure", "tenure_band", "tenure_order",
+           "InternetService", "payment", "no_protection", "SeniorCitizen", "MonthlyCharges",
+           "priority_group", "group_label", "group_order", "churn"]
+export = df[columns].copy()
+export["InternetService"] = export["InternetService"].replace({"No": "No internet"})
+export.to_csv(PBI / "telco_customers.csv", index=False)
 print(f"\nSaved tables in {TAB.relative_to(ROOT)}, figures in {FIG.relative_to(ROOT)}, Power BI file in {PBI.relative_to(ROOT)}")

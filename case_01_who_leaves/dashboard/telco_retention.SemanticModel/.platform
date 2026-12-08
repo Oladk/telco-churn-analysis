@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "telco_retention"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "efd18567-3afb-52b6-a2b6-b3a0874bc1ef"
+  }
+}

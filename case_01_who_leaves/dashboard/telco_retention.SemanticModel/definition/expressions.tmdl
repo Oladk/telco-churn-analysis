@@ -1,0 +1,5 @@
+expression DataFolder = "C:\path\to\telco-churn-analysis\case_01_who_leaves\dashboard\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 2c9680bb-999c-5f04-99cc-bf07a798c3a8
+	queryGroup: Parameters
+
+	annotation PBI_ResultType = Text

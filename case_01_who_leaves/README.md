@@ -42,6 +42,10 @@
 ![Churn by contract](figures/01_churn_by_contract.png)
 ![Fiber at equal contract](figures/04_fiber_at_equal_contract.png)
 
+**The Power BI page for the director:**
+
+![Power BI page](figures/06_dashboard.png)
+
 All figures: [`figures/`](figures). All tables: [`tables/`](tables).
 
 ## Files
@@ -51,7 +55,7 @@ All figures: [`figures/`](figures). All tables: [`tables/`](tables).
 | [`note_one_page.md`](note_one_page.md) | The deliverable for the director |
 | [`diagnostic.py`](diagnostic.py) | The whole analysis, from the raw file to every number, table and figure |
 | [`tables/`](tables) | Churn by group with confidence intervals, comparisons at equal contract, priority groups |
-| [`powerbi/`](powerbi) | The customer file for the dashboard and the build guide |
+| [`dashboard/`](dashboard) | The Power BI page for the director (PBIP project) and its customer file |
 
 ## Reproduce
 
@@ -60,7 +64,7 @@ pip install pandas numpy matplotlib
 python case_01_who_leaves/diagnostic.py
 ```
 
-Run it from the repository root. It reads `data/raw/telco_churn_brut.csv` and rewrites `figures/`, `tables/` and `powerbi/telco_customers.csv`.
+Run it from the repository root. It reads `data/raw/telco_churn_brut.csv` and rewrites `figures/`, `tables/` and `dashboard/telco_customers.csv`. To open the Power BI page, see [`dashboard/`](dashboard).
 
 ## Limits
 
