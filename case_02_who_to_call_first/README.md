@@ -35,7 +35,7 @@
 
 | | |
 |---|---|
-| Leavers among 500 calls | 404 with the score (80.8%), 368 with the case 1 rule, about 132 at random |
+| Leavers among 500 calls | 404 with the score (80.8%), 368 with the case 1 rule, about 133 at random |
 | Hidden 20%, 100 calls | 80 leavers with the score (95% interval 71% to 87%), 71 with the rule, 30 at random. AUC 0.846 |
 | 15 comparison rounds | score 80.6% leavers, logistic regression 77.7%, rule 71.7%. The score beat the rule in every round |
 | More calls | calls 501 to 750: 64% leavers; 751 to 1,000: 58%; after 2,000: under 40% |
@@ -66,6 +66,7 @@ The [first model of this repository](../README.md) chose its threshold on the te
 | File | What it is |
 |---|---|
 | [`note_one_page.md`](note_one_page.md) | The note for the CRM team lead |
+| [`livrables/`](livrables) | In French: the [deck](livrables/Appels_de_retention_qui_appeler.pdf) ([PowerPoint](livrables/Appels_de_retention_qui_appeler.pptx)) and the [one-page note](livrables/Note_appels_de_retention.pdf), built by [`build_deliverables.py`](build_deliverables.py) |
 | [`how_to_read_the_score.md`](how_to_read_the_score.md) | The one-page guide for the agents |
 | [`score.py`](score.py) | The whole case, from the raw file to every number, table and figure |
 | [`tables/call_list_500.csv`](tables/call_list_500.csv) | The 500 calls, in order, with score and reasons |

@@ -65,6 +65,7 @@ All figures: [`figures/`](figures). All tables: [`tables/`](tables).
 | File | What it is |
 |---|---|
 | [`note_one_page.md`](note_one_page.md) | The note for the director |
+| [`livrables/`](livrables) | In French: the [deck](livrables/Retention_telecom_ou_agir_en_premier.pdf) ([PowerPoint](livrables/Retention_telecom_ou_agir_en_premier.pptx)) and the [one-page note](livrables/Note_retention_telecom.pdf), built by [`build_deliverables.py`](build_deliverables.py) |
 | [`diagnostic.py`](diagnostic.py) | The whole analysis, from the raw file to every number, table and figure |
 | [`tables/`](tables) | Churn by group with confidence intervals, comparisons at equal contract, priority groups, the "why" checks |
 | [`dashboard/`](dashboard) | The Power BI page for the director (PBIP project) and its customer file |
@@ -82,4 +83,4 @@ Run it from the repository root. It reads `data/raw/telco_churn_brut.csv` and re
 
 - One snapshot: the source counts customers who left within the last month. 26.5% in one month is far above real operators, so the rates compare groups; they are not a forecast.
 - Association, not cause.
-- Public North American sample data, in US dollars. The method carries over to an African operator; the numbers do not.
+- Public North American sample data, in US dollars. The method carries over to other markets; the numbers do not.

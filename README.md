@@ -12,6 +12,8 @@
 
 *Short on time? The [note of case 1](case_01_who_leaves/note_one_page.md) takes three minutes.*
 
+*In French: a deck and a one-page PDF note for each case, in [case 1 deliverables](case_01_who_leaves/livrables/) and [case 2 deliverables](case_02_who_to_call_first/livrables/).*
+
 ## The business question
 
 In this dataset, 26.5% of the 7,043 customers of a telecom operator left (IBM sample data).
@@ -26,8 +28,8 @@ The data is a snapshot: it says who left, not when, so the model ranks risk; it 
 | Finding | Detail | Business implication |
 |---|---|---|
 | Contract type dominates | Month-to-month customers churn at 42.7% vs 2.8% for 2-year contracts | Converting MTM → annual is itself a retention intervention |
-| The fiber optic paradox | Premium internet customers churn at 41.9% : highest of any segment | High-value customers have high expectations; proactive support is non-negotiable |
-| Streaming-only customers | 62.0% churn rate (574 customers), higher than customers with zero add-ons | Entertainment without structural dependency = false retention |
+| The fiber optic paradox | Premium internet customers churn at 41.9% : highest of any segment | Fiber customers leave more even at equal contract; the file cannot say whether it is the service or the price (see case 1) |
+| Streaming-only customers | 62.0% churn rate (574 customers), higher than customers with zero add-ons | Streaming alone does not keep customers; support and security add-ons are the ones that go with staying (see case 2) |
 | Maximum risk segment | MTM + Fiber + no support add-ons + electronic check + tenure ≤12m = **74.5% churn** (377 customers) | Actionable without ML, these customers can be called tomorrow |
 | Best engineered feature | `charge_per_tenure` (monthly cost ÷ relationship duration) ranked #2 in SHAP | Customers who pay a lot before feeling the value are the most volatile |
 
@@ -133,7 +135,6 @@ telco-churn-analysis/
 ### Phase 5 : Limits
 
 - Dataset limitations documented for the African telecom context (below)
-- A Power BI dashboard is planned in case 1 of the retention series; it is not in this repository yet
 
 ## Critical limitation: African market validity
 

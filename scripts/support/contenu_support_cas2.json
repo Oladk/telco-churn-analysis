@@ -1,0 +1,250 @@
+{
+ "meta": {
+  "title": "Appels de rétention : qui appeler en premier",
+  "author": "Ronald Oladé Dossou-Kohi",
+  "footer": "Appels de rétention | données publiques IBM Telco | décembre 2026"
+ },
+ "slides": [
+  {
+   "type": "title",
+   "title": "Appels de rétention : un score pour appeler d'abord les 500 clients les plus à risque",
+   "subtitle": "Score de départ construit, testé sur des clients jamais vus, et comparé à la règle simple du diagnostic",
+   "note": "Étude personnelle sur données publiques, réalisée comme une mission de conseil fictive. Ronald Oladé Dossou-Kohi, décembre 2026."
+  },
+  {
+   "type": "stats",
+   "title": "Quatre chiffres résument le résultat",
+   "stats": [
+    {
+     "value": "404",
+     "label": "clients partants joints en 500 appels avec le score, contre 368 avec la règle simple",
+     "tone": "focus"
+    },
+    {
+     "value": "80 %",
+     "label": "des 100 appels test joignent un partant (intervalle 71 % à 87 %), contre 71 % pour la règle",
+     "tone": "focus"
+    },
+    {
+     "value": "+9 pts",
+     "label": "d'avance moyenne sur la règle, avec 15 tours de comparaison gagnés sur 15",
+     "tone": "nuit"
+    },
+    {
+     "value": "399",
+     "label": "départs annoncés par le score pour les 500 appels ; il y en a eu 404",
+     "tone": "nuit"
+    }
+   ],
+   "takeaway": "Le score fait mieux que la règle, avec une marge nette mais modeste. Il permet aussi de prévoir la charge : ce qu'il annonce se vérifie."
+  },
+  {
+   "type": "process",
+   "title": "Comment le score a été construit et vérifié",
+   "steps": [
+    {
+     "h": "Mettre de côté",
+     "t": "20 % des clients sont cachés dès le départ : ils servent au test final."
+    },
+    {
+     "h": "Comparer",
+     "t": "Sur les 80 % restants, 15 tours de comparaison entre la règle, une régression logistique et XGBoost."
+    },
+    {
+     "h": "Choisir",
+     "t": "Règle fixée avant : XGBoost seulement s'il joint plus de partants, avec un intervalle au-dessus de zéro."
+    },
+    {
+     "h": "Tester",
+     "t": "Le modèle choisi est jugé une seule fois sur les clients cachés.",
+     "focus": true
+    },
+    {
+     "h": "Vérifier",
+     "t": "Un score de 0,6 veut-il dire 6 partants sur 10 ? Les annonces sont comparées à la réalité."
+    }
+   ],
+   "source": "Source : IBM, échantillon public Telco Customer Churn (7 043 clients, une photographie, montants en dollars US) ; calculs de l'auteur."
+  },
+  {
+   "type": "chart",
+   "title": "En 500 appels, le score joint 404 partants, la règle 368, le hasard 133",
+   "chart": {
+    "kind": "bar",
+    "labels": [
+     "Appels au hasard",
+     "Règle du diagnostic",
+     "Score"
+    ],
+    "series": [
+     {
+      "name": "Partants joints en 500 appels",
+      "values": [
+       133,
+       368,
+       404
+      ]
+     }
+    ],
+    "highlight": [
+     "Score"
+    ]
+   },
+   "heading": "Ce qu'il faut retenir",
+   "bullets": [
+    "Le score garde le cœur de la règle (293 clients, 84 % de partants) et en écarte 226 (61 %).",
+    "Il ajoute 207 clients hors de la règle, très récents, dont 77 % partent.",
+    "Au-delà de 500 appels, les appels restent utiles jusqu'à environ 1 500 : chaque tranche de 250 joint encore plus d'un partant sur deux (51 % à 64 %)."
+   ],
+   "source": "Source : IBM, échantillon public Telco Customer Churn (7 043 clients, une photographie, montants en dollars US) ; calculs de l'auteur. Scores calculés hors échantillon, pour chaque client."
+  },
+  {
+   "type": "chart",
+   "title": "Toutes les options ne protègent pas : seules l'assistance et la sécurité vont avec le fait de rester",
+   "chart": {
+    "kind": "barH",
+    "pct": true,
+    "labels": [
+     "Aucune option",
+     "Protection de l'appareil seule",
+     "Sauvegarde seule",
+     "Sécurité en ligne seule",
+     "Assistance technique seule"
+    ],
+    "series": [
+     {
+      "name": "Taux de départ",
+      "values": [
+       0.736,
+       0.735,
+       0.696,
+       0.521,
+       0.5
+      ]
+     }
+    ],
+    "highlight": [
+     "Sécurité en ligne seule",
+     "Assistance technique seule"
+    ],
+    "highlightTone": "bon"
+   },
+   "heading": "Ce qu'il faut retenir",
+   "bullets": [
+    "Clients fibre sans engagement, première année : 50 % de départs avec la seule assistance, 74 % sans option.",
+    "95 % des clients à appeler n'ont ni assistance ni sécurité : c'est l'option à offrir.",
+    "Petits groupes (30 et 48 clients) : un signal cohérent avec le diagnostic, à confirmer par un test."
+   ],
+   "source": "Source : IBM, échantillon public Telco Customer Churn (7 043 clients, une photographie, montants en dollars US) ; calculs de l'auteur. Fibre sans engagement, première année."
+  },
+  {
+   "type": "chart",
+   "title": "Ce qui pèse dans le score : l'ancienneté et le contrat d'abord",
+   "chart": {
+    "kind": "barH",
+    "pct": true,
+    "labels": [
+     "Assistance technique",
+     "Sécurité en ligne",
+     "Facture électronique",
+     "Mode de paiement",
+     "Montant de la facture",
+     "Type d'internet",
+     "Contrat",
+     "Ancienneté"
+    ],
+    "series": [
+     {
+      "name": "Part du score",
+      "values": [
+       0.033,
+       0.039,
+       0.047,
+       0.067,
+       0.075,
+       0.142,
+       0.198,
+       0.238
+      ]
+     }
+    ],
+    "highlight": [
+     "Ancienneté",
+     "Contrat"
+    ]
+   },
+   "heading": "Pourquoi il s'arrête là",
+   "bullets": [
+    "Parmi les 500 appelés, partants et non partants se ressemblent : même contrat, même facture, presque tous en fibre.",
+    "Dans la liste, le score les distingue à peine (AUC de 0,61, où 0,50 est un tirage à pile ou face).",
+    "Le fichier décrit le contrat, pas l'expérience du client : incidents réseau, appels au support ou baisse d'usage en diraient plus."
+   ],
+   "source": "Source : IBM, échantillon public Telco Customer Churn (7 043 clients, une photographie, montants en dollars US) ; calculs de l'auteur. 8 premiers critères sur 18. Le mode de paiement aide à classer les clients, pas à les retenir : c'est un marqueur de profil."
+  },
+  {
+   "type": "table",
+   "title": "Quatre actions",
+   "header": [
+    "Action",
+    "Pour qui",
+    "Délai",
+    "Indicateur de suivi"
+   ],
+   "colW": [
+    4.6,
+    1.5,
+    1.0,
+    1.9
+   ],
+   "rows": [
+    [
+     "1. Chaque mois, calculer le score sur les clients actifs, appeler les 500 premiers dans l'ordre et offrir un mois d'assistance ou de sécurité en ligne",
+     "Équipe CRM",
+     "Chaque mois",
+     "Partants parmi les appelés"
+    ],
+    [
+     "2. Si l'équipe le peut, aller jusqu'à environ 1 500 appels ; au-delà, moins d'un appel sur deux joint un partant",
+     "Équipe CRM",
+     "Mois suivant, si capacité",
+     "Partants par tranche de 250 appels"
+    ],
+    [
+     "3. Comparer chaque mois les départs annoncés aux départs réels, et ajouter au score les incidents réseau et les appels au support",
+     "Équipe data",
+     "Chaque mois",
+     "Écart entre annoncés et réels"
+    ],
+    [
+     "4. Étendre la liste à 625 clients et en tirer 1 sur 5 au hasard comme témoins, sans appel : les 500 appels sont gardés",
+     "Équipe CRM, data",
+     "Dès le 1er mois",
+     "Écart de départs entre appelés et témoins"
+    ]
+   ],
+   "fontSize": 11,
+   "source": "Classer par score fois facture joint 5,9 % de revenu en plus, mais 20 partants de moins sur 500 appels."
+  },
+  {
+   "type": "bullets",
+   "title": "Limites de l'étude et prochaines étapes",
+   "bullets": [
+    {
+     "text": "Limites",
+     "bold": true
+    },
+    "Un score prévoit qui part, pas qui peut être retenu : certains clients partiront quoi qu'on leur dise.",
+    "Une seule photographie : en usage réel, le score se calcule sur les clients actifs à partir des données du mois précédent.",
+    "Échantillon public nord-américain, en dollars : la méthode se transpose à d'autres marchés, pas les chiffres.",
+    "La marge de XGBoost sur la régression logistique est faible : les deux modèles serviraient l'équipe.",
+    {
+     "text": "Prochaines étapes",
+     "bold": true
+    },
+    "Cas 3 : mesurer l'effet des appels grâce au groupe non appelé.",
+    "Ajouter au score les incidents réseau et les appels au support, s'ils sont disponibles."
+   ],
+   "source": "Source : IBM, échantillon public Telco Customer Churn (7 043 clients, une photographie, montants en dollars US) ; calculs de l'auteur."
+  }
+ ]
+}

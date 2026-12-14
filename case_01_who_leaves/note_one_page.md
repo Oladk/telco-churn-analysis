@@ -7,7 +7,7 @@
 ## Three findings
 
 1. **The contract is the main dividing line.** 42.7% of month-to-month customers left (3,875 customers), against 11.3% on one-year contracts and 2.8% on two-year contracts. 89% of all departures are month-to-month customers.
-2. **The first year is the risk window.** 47.4% of customers in their first 12 months left, against 9.5% after four years. It holds inside month-to-month contracts too: 51.4% in the first year, 26.0% after four years. 56% of all departures are customers in their first year.
+2. **The first year is the risk window.** 47.4% of customers in their first 12 months left, against 9.5% after four years. It holds inside month-to-month contracts too: 51.4% in the first year, 26.0% after four years. 55% of all departures are customers in their first year.
 3. **Fiber and electronic check go with more departures, even at equal contract.** Fiber customers leave at 41.9% overall. Among month-to-month customers, 54.6% of fiber customers left against 32.2% for DSL. Electronic check payers leave at 45.3%; among month-to-month customers, 53.7% against 32% to 34% for the other payment methods. The next section checks what lies behind these gaps.
 
 ![Three groups hold 30% of customers and 62% of departures](figures/05_priority_groups.png)
@@ -45,7 +45,7 @@ Do not spend retention budget on one- and two-year contract customers: 3,168 cus
 
 - **One snapshot, one month.** The source counts as churners the customers who left within the last month. 26.5% in one month is far above what real operators see: use the rates to compare groups, not as a forecast.
 - **Association, not cause.** The checks above rule out some explanations (the bill, the payment method alone) but cannot prove the others.
-- **Sample data.** IBM's public, North American sample, amounts in US dollars. The method carries over to an African operator; the numbers do not.
+- **Sample data.** IBM's public, North American sample, amounts in US dollars. The method carries over to other markets; the numbers do not.
 - **The effect of each action is unknown.** It will be measured by tests, starting with action 3 (case 3 of this series).
 
 *Every number comes from `diagnostic.py`, in this folder.*

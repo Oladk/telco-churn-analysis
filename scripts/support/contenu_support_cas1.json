@@ -1,0 +1,291 @@
+{
+ "meta": {
+  "title": "Rétention télécom : où agir en premier",
+  "author": "Ronald Oladé Dossou-Kohi",
+  "footer": "Rétention télécom | données publiques IBM Telco | décembre 2026"
+ },
+ "slides": [
+  {
+   "type": "title",
+   "title": "Rétention télécom : mettre le budget sur la fibre sans engagement, dès la première année",
+   "subtitle": "Diagnostic des départs sur 7 043 clients d'un opérateur : qui part, quand, et où agir en premier",
+   "note": "Étude personnelle sur données publiques, réalisée comme une mission de conseil fictive. Ronald Oladé Dossou-Kohi, décembre 2026."
+  },
+  {
+   "type": "stats",
+   "title": "Quatre chiffres résument le diagnostic",
+   "stats": [
+    {
+     "value": "43 %",
+     "label": "des clients sans engagement sont partis, contre 11 % avec un contrat d'un an",
+     "tone": "focus"
+    },
+    {
+     "value": "47 %",
+     "label": "des clients dans leur première année sont partis, contre 10 % après quatre ans",
+     "tone": "focus"
+    },
+    {
+     "value": "62 %",
+     "label": "des départs viennent de 3 groupes de clients fibre sans engagement, soit 30 % des clients",
+     "tone": "nuit"
+    },
+    {
+     "value": "72 %",
+     "label": "du revenu mensuel perdu vient de ces trois groupes",
+     "tone": "nuit"
+    }
+   ],
+   "takeaway": "Le budget de rétention du trimestre doit aller aux clients fibre sans engagement, et surtout à ceux de la première année : c'est là que se jouent les départs."
+  },
+  {
+   "type": "twocol",
+   "title": "La question du marketing et le périmètre",
+   "left": {
+    "heading": "Questions",
+    "bullets": [
+     "Qui part, et dans quelle proportion ?",
+     "À quel moment de la vie du client ?",
+     "Pourquoi ces clients partent-ils ?",
+     "Où mettre le budget de rétention en premier ?"
+    ]
+   },
+   "right": {
+    "heading": "Périmètre et sources",
+    "bullets": [
+     "7 043 clients, dont 1 869 partis (26,5 %)",
+     "Contrat, ancienneté, services, options, mode de paiement, facture",
+     "Une photographie : sont comptés comme partis les clients sortis le dernier mois",
+     "Taux comparés avec un intervalle de confiance à 95 %"
+    ]
+   },
+   "source": "Source : IBM, échantillon public Telco Customer Churn (7 043 clients, une photographie, montants en dollars US) ; calculs de l'auteur."
+  },
+  {
+   "type": "chart",
+   "title": "Le contrat sépare les clients : sans engagement, plus de quatre sur dix partent",
+   "chart": {
+    "kind": "bar",
+    "pct": true,
+    "labels": [
+     "Sans engagement",
+     "Contrat d'un an",
+     "Contrat de deux ans"
+    ],
+    "series": [
+     {
+      "name": "Taux de départ",
+      "values": [
+       0.427,
+       0.113,
+       0.028
+      ]
+     }
+    ],
+    "highlight": [
+     "Sans engagement"
+    ]
+   },
+   "heading": "Ce qu'il faut retenir",
+   "bullets": [
+    "89 % des départs sont des clients sans engagement.",
+    "La première année est la période à risque : 47 % de départs, et 55 % de tous les départs.",
+    "Le risque de la première année tient aussi chez les clients sans engagement : 51 % contre 26 % après quatre ans."
+   ],
+   "source": "Source : IBM, échantillon public Telco Customer Churn (7 043 clients, une photographie, montants en dollars US) ; calculs de l'auteur."
+  },
+  {
+   "type": "chart",
+   "title": "À contrat égal, les clients fibre partent nettement plus que les clients ADSL",
+   "chart": {
+    "kind": "bar",
+    "pct": true,
+    "labels": [
+     "Sans engagement",
+     "Contrat d'un an",
+     "Contrat de deux ans"
+    ],
+    "series": [
+     {
+      "name": "ADSL",
+      "values": [
+       0.322,
+       0.093,
+       0.019
+      ],
+      "tone": "nuit"
+     },
+     {
+      "name": "Fibre",
+      "values": [
+       0.546,
+       0.193,
+       0.072
+      ],
+      "tone": "focus"
+     }
+    ]
+   },
+   "heading": "Ce qu'il faut retenir",
+   "bullets": [
+    "Sans engagement : 55 % de départs pour la fibre, 32 % pour l'ADSL.",
+    "À profil égal (contrat, ancienneté, options, paiement), l'écart reste : 42 % contre 25 %.",
+    "Pour le même bouquet, la fibre coûte environ 25 $ de plus par mois : le fichier ne sépare pas le service de son prix."
+   ],
+   "source": "Source : IBM, échantillon public Telco Customer Churn (7 043 clients, une photographie, montants en dollars US) ; calculs de l'auteur."
+  },
+  {
+   "type": "table",
+   "title": "Trois groupes font 62 % des départs avec 30 % des clients",
+   "header": [
+    "Groupe",
+    "Clients",
+    "Taux de départ",
+    "Départs",
+    "Part des départs",
+    "Part du revenu perdu"
+   ],
+   "colW": [
+    3.7,
+    0.9,
+    1.1,
+    0.9,
+    1.2,
+    1.2
+   ],
+   "rows": [
+    [
+     "1. Fibre sans engagement, 1re année, sans option de protection",
+     "519",
+     "73,6 %",
+     "382",
+     "20 %",
+     "22 %"
+    ],
+    [
+     "2. Fibre sans engagement, 1re année, avec au moins une option",
+     "397",
+     "65,7 %",
+     "261",
+     "14 %",
+     "17 %"
+    ],
+    [
+     "3. Fibre sans engagement, après la 1re année",
+     "1 212",
+     "42,8 %",
+     "519",
+     "28 %",
+     "34 %"
+    ],
+    [
+     "Total des trois groupes",
+     "2 128",
+     "54,6 %",
+     "1 162",
+     "62 %",
+     "72 %"
+    ]
+   ],
+   "source": "Source : IBM, échantillon public Telco Customer Churn (7 043 clients, une photographie, montants en dollars US) ; calculs de l'auteur. Options de protection : sécurité en ligne, sauvegarde, protection de l'appareil, assistance technique."
+  },
+  {
+   "type": "chart",
+   "title": "Les départs de la première année arrivent très tôt : près de la moitié dans les deux premiers mois",
+   "chart": {
+    "kind": "bar",
+    "pct": true,
+    "labels": [
+     "Au 1er mois",
+     "À 2 mois",
+     "À 6 mois"
+    ],
+    "series": [
+     {
+      "name": "Part des départs de la 1re année déjà partis",
+      "values": [
+       0.366,
+       0.485,
+       0.756
+      ]
+     }
+    ],
+    "highlight": [
+     "À 2 mois"
+    ]
+   },
+   "heading": "Ce qu'il faut retenir",
+   "bullets": [
+    "62 % des clients au premier mois partent : appeler au 3e mois, c'est trop tard.",
+    "Les options d'assistance et de sécurité vont avec le fait de rester, à ancienneté égale : à tester.",
+    "Le chèque électronique est surtout un marqueur de profil : à profil égal, l'écart passe de 28 à 9 points."
+   ],
+   "source": "Source : IBM, échantillon public Telco Customer Churn (7 043 clients, une photographie, montants en dollars US) ; calculs de l'auteur. Courbe calculée sur les clients partis pendant leur première année."
+  },
+  {
+   "type": "table",
+   "title": "Quatre actions, à tester avant de les généraliser",
+   "header": [
+    "Action",
+    "Pour qui",
+    "Délai",
+    "Indicateur de suivi"
+   ],
+   "colW": [
+    4.4,
+    1.7,
+    1.0,
+    1.9
+   ],
+   "rows": [
+    [
+     "1. Appeler les clients actifs du profil du groupe 1 (137 ici) et offrir un mois d'assistance ou de sécurité en ligne à la moitié tirée au hasard ; l'autre moitié sert de témoin",
+     "Service client",
+     "Ce mois",
+     "Écart de départs entre les deux moitiés"
+    ],
+    [
+     "2. Appeler les nouveaux clients fibre avant la fin du 1er mois, puis aux mois 2 et 6, avec un contrôle de la connexion ; un client sur cinq, tiré au hasard, sans appel",
+     "Service client, réseau",
+     "Dès la 2e semaine",
+     "Départs des 2 premiers mois, appelés contre non appelés"
+    ],
+    [
+     "3. Proposer un contrat d'un an avec un avantage de prix à la moitié des clients actifs du groupe 3 (693 ici), l'autre moitié servant de témoin",
+     "Marketing",
+     "Ce trimestre",
+     "Écart de départs entre les deux moitiés"
+    ],
+    [
+     "4. Chercher la cause de la fibre : incidents et débits par client, et une question sur le motif de départ lors de la résiliation",
+     "Réseau, service client",
+     "3 mois",
+     "Part des départs avec un motif"
+    ]
+   ],
+   "fontSize": 11,
+   "source": "Ne pas dépenser de budget de rétention sur les contrats d'un et deux ans : 3 168 clients, 6,8 % de départs."
+  },
+  {
+   "type": "bullets",
+   "title": "Limites de l'étude et prochaines étapes",
+   "bullets": [
+    {
+     "text": "Limites",
+     "bold": true
+    },
+    "Une seule photographie : 26,5 % de départs en un mois, c'est bien plus que chez un opérateur réel. Les taux servent à comparer les groupes, pas à prévoir.",
+    "Liens observés, pas des causes : les contrôles écartent certaines explications (la facture, le mode de paiement seul), sans prouver les autres.",
+    "Échantillon public nord-américain, en dollars : la méthode se transpose à d'autres marchés, pas les chiffres.",
+    "L'effet de chaque action est inconnu tant qu'il n'est pas mesuré par un test.",
+    {
+     "text": "Prochaines étapes",
+     "bold": true
+    },
+    "Cas 2 : classer les clients par risque pour savoir qui appeler en premier.",
+    "Cas 3 : mesurer l'effet des appels avec un groupe témoin."
+   ],
+   "source": "Source : IBM, échantillon public Telco Customer Churn (7 043 clients, une photographie, montants en dollars US) ; calculs de l'auteur."
+  }
+ ]
+}

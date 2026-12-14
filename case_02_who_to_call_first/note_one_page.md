@@ -6,7 +6,7 @@
 
 ## Three findings
 
-1. **The score finds more leavers than the rule, by a clear but modest margin.** Among 500 calls, the score reaches 404 leavers, the case 1 rule 368, random calls about 132. On customers the model never saw during its choice, it reached 80 leavers in 100 calls, against 71 for the rule and 30 at random. In the 15 comparison rounds on the other customers, the score beat the rule every time, by 9 points on average (1 to 19 points).
+1. **The score finds more leavers than the rule, by a clear but modest margin.** Among 500 calls, the score reaches 404 leavers, the case 1 rule 368, random calls about 133. On customers the model never saw during its choice, it reached 80 leavers in 100 calls, against 71 for the rule and 30 at random. In the 15 comparison rounds on the other customers, the score beat the rule every time, by 9 points on average (1 to 19 points).
 2. **Calls beyond 500 are still worth making, up to about 1,000.** Calls 501 to 750 still reach 64% leavers, calls 751 to 1,000 reach 58%. After 2,000 calls, fewer than 4 in 10 are leavers.
 3. **The score means what it says.** A group scored 0.6 has about 6 in 10 leavers. For the 500 calls, the scores predicted 399 leavers; there were 404. The team can plan its workload and its offers from the scores.
 
@@ -34,7 +34,7 @@
 
 - **A score predicts who leaves, not who can be kept.** Some of the highest-risk customers may leave whatever is said. Only the test of action 4 will tell.
 - **One snapshot, one month.** The source counts as churners the customers who left within the last month, and records their profile at that time. In real use, the score is computed on active customers from last month's data. The rates compare customers; they are not a monthly forecast.
-- **Sample data.** IBM's public, North American sample, amounts in US dollars. The method carries over to an African operator; the numbers do not.
+- **Sample data.** IBM's public, North American sample, amounts in US dollars. The method carries over to other markets; the numbers do not.
 - **The choice of XGBoost over the logistic regression rests on 15 overlapping rounds**, so its margin (2.8 points) is a little less certain than its interval says. Either model would serve the team; the logistic regression stays the reference.
 - **The hidden 20% was not entirely unseen.** The XGBoost settings come from a short first exploration on all customers. The settings tried gave almost the same results (AUC 0.858 to 0.860), so the effect on the test is small, but the test is a little less independent than a fully sealed one.
 
