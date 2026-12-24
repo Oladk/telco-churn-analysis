@@ -7,13 +7,13 @@ Run from the repository root, after diagnostic.py:
 import sys
 from pathlib import Path
 
-import matplotlib.pyplot as plt
 import pandas as pd
 
 CASE = Path(__file__).resolve().parent
 ROOT = CASE.parent
 sys.path.insert(0, str(ROOT / "scripts" / "support"))
-from livrables import NAVY, ORANGE, GREY, build_deck, build_memo, chart_png, num, pct  # noqa: E402
+from livrables import build_deck, num, pct  # noqa: E402
+from note_simple import BLUE, CLAIR, SIGNATURE, barres, build_note  # noqa: E402
 
 T, OUT = CASE / "tables", CASE / "livrables"
 
@@ -121,9 +121,9 @@ spec = {
         {"type": "table", "title": "Quatre actions, à tester avant de les généraliser",
          "header": ["Action", "Pour qui", "Délai", "Indicateur de suivi"],
          "colW": [4.4, 1.7, 1.0, 1.9],
-         "rows": [[f"1. Appeler les clients actifs du profil du groupe 1 ({num(grp1.customers - grp1.churners)} ici) et offrir un mois d'assistance ou de sécurité en ligne à la moitié tirée au hasard ; l'autre moitié sert de témoin", "Service client", "Ce mois", "Écart de départs entre les deux moitiés"],
+         "rows": [[f"1. Appeler les clients actifs du profil du groupe 1 ({num(grp1.customers - grp1.churners)} ici) et offrir un mois d'assistance ou de sécurité en ligne. 131 sont aussi dans la liste du cas 2 : un seul tirage au sort, celui du cas 2 (un client sur cinq sans appel)", "Service client", "Ce mois", "Écart de départs entre appelés et non appelés"],
                   ["2. Appeler les nouveaux clients fibre avant la fin du 1er mois, puis aux mois 2 et 6, avec un contrôle de la connexion ; un client sur cinq, tiré au hasard, sans appel", "Service client, réseau", "Dès la 2e semaine", "Départs des 2 premiers mois, appelés contre non appelés"],
-                  [f"3. Proposer un contrat d'un an avec un avantage de prix à la moitié des clients actifs du groupe 3 ({num(grp3.customers - grp3.churners)} ici), l'autre moitié servant de témoin", "Marketing", "Ce trimestre", "Écart de départs entre les deux moitiés"],
+                  [f"3. Proposer un contrat d'un an avec un avantage de prix à la moitié des clients actifs du groupe 3 ({num(grp3.customers - grp3.churners)} ici, moins ceux de la liste du cas 2), l'autre moitié servant de témoin", "Marketing", "Ce trimestre", "Écart de départs entre les deux moitiés"],
                   ["4. Chercher la cause de la fibre : incidents et débits par client, et une question sur le motif de départ lors de la résiliation", "Réseau, service client", "3 mois", "Part des départs avec un motif"]],
          "fontSize": 11,
          "source": f"Ne pas dépenser de budget de rétention sur les contrats d'un et deux ans : {num(long_term)} clients, {pct(long_term_rate, 1)} de départs."},
@@ -143,56 +143,38 @@ spec = {
 build_deck(spec, OUT / "Retention_telecom_ou_agir_en_premier.pptx", "contenu_support_cas1.json")
 
 # ------------------------------------------------------------------ note
-fig, ax = plt.subplots(figsize=(4.2, 2.6))
-labels = ["Fibre sans engagement\n1re année, sans option", "Fibre sans engagement\n1re année, avec option",
-          "Fibre sans engagement\naprès la 1re année", "Autres clients"]
 rest = pg.iloc[3:]
-rates = list(top3.churn_rate) + [rest.churners.sum() / rest.customers.sum()]
-ax.barh(labels[::-1], [r * 100 for r in rates[::-1]], color=[NAVY, ORANGE, ORANGE, ORANGE], height=0.6)
-for i, r in enumerate(rates[::-1]):
-    ax.text(r * 100 + 1, i, f"{r * 100:.0f} %", va="center", fontsize=8, color=NAVY)
-for side in ("top", "right"):
-    ax.spines[side].set_visible(False)
-ax.tick_params(labelsize=7.5)
-ax.set_xlabel("Taux de départ (%)", fontsize=7.5)
-ax.set_xlim(0, 85)
-fig.tight_layout()
+taux = [r * 100 for r in list(top3.churn_rate) + [rest.churners.sum() / rest.customers.sum()]]
+graphique = barres(["Fibre sans engagement, 1re année, sans option de protection", "Fibre sans engagement, 1re année, avec au moins une option",
+                    "Fibre sans engagement, après la 1re année", "Tous les autres clients"],
+                   taux, [f"{t:.0f} %" for t in taux], couleurs=[BLUE] * 3 + [CLAIR], hauteur=1.6)
 
-build_memo(
+build_note(
     OUT / "Note_retention_telecom.pdf",
-    title="Note : où agir en premier pour réduire les départs",
-    topic="Rétention des clients", date="13 décembre 2026",
-    to="Direction marketing, opérateur télécom (mission fictive)",
-    sender="Ronald Oladé Dossou-Kohi, analyste",
-    subject="Où mettre le budget de rétention du trimestre",
-    bottom_line=(f"Mettre le budget sur les clients fibre sans engagement, et d'abord sur ceux de la première année. "
-                 f"Ils sont {num(top3.customers.sum())}, soit {pct(top3.share_of_customers.sum())} des clients, et font "
-                 f"<b class=\"o\">{pct(top3.share_of_churners.sum())} des départs</b> et {pct(top3.share_of_monthly_charges_lost.sum())} du revenu mensuel perdu."),
-    findings=[
-        ("Le contrat sépare les clients.", f"{pct(mtm.churn_rate)} des clients sans engagement sont partis, contre {pct(one.churn_rate)} "
-         f"avec un contrat d'un an et {pct(two.churn_rate)} avec deux ans. Ils font {pct(mtm.churners / churners)} des départs."),
-        ("La première année est la période à risque, et les départs arrivent tôt.", f"{pct(y1.churn_rate)} des clients de la "
-         f"première année sont partis ; parmi ceux qui sont partis, {pct(gone2)} l'ont fait dans les deux premiers mois."),
-        ("La fibre perd plus de clients, à contrat égal.", f"Sans engagement, {pct(mtm_fiber.churn_rate)} contre {pct(mtm_dsl.churn_rate)} "
-         f"pour l'ADSL. Pour le même bouquet, elle coûte environ {num(premium)} $ de plus par mois : le fichier ne dit pas si c'est le "
-         "service ou le prix. Le chèque électronique, lui, est surtout un marqueur de profil."),
+    titre="Télécom : six départs sur dix viennent des clients qui ont internet par la fibre sans engagement",
+    qui=SIGNATURE + "J'ai cherché qui part, à quel moment, et par qui commencer. Outils : Python.",
+    question=f"Un opérateur télécom a perdu {num(churners)} de ses {num(customers)} clients, soit plus d'un sur quatre. Il a un budget limité pour convaincre les autres de rester. "
+             "Quels groupes de clients partent, à quel moment, et par quel groupe commencer ?",
+    reponse=f"<b>Il faut commencer par les clients qui ont la fibre et un abonnement sans engagement, surtout pendant leur première année.</b> Ils ne sont que "
+            f"{pct(top3.share_of_customers.sum())} des clients, mais ils représentent {pct(top3.share_of_churners.sum())} des départs.",
+    graphique_titre="Part des clients partis, par groupe (protection : sécurité en ligne, sauvegarde, assistance, appareil)",
+    graphique=graphique,
+    constats=[
+        ("L'engagement fait la plus grande différence.", f"Sans engagement, {pct(mtm.churn_rate)} des clients sont partis. Avec un contrat d'un an, c'est {pct(one.churn_rate)}. Avec deux ans, {pct(two.churn_rate)}."),
+        ("Les départs arrivent tôt.", f"Parmi les clients partis pendant leur première année, {pct(gone2)} sont partis dans les deux premiers mois."),
+        ("La fibre perd plus de clients que l'ADSL (internet par la ligne de téléphone) :", f"{pct(mtm_fiber.churn_rate)} contre {pct(mtm_dsl.churn_rate)} chez les clients sans engagement. À services égaux, elle coûte environ {num(premium)} $ de plus par mois. "
+         "Le fichier ne dit pas si c'est le prix ou la qualité qui les fait partir."),
     ],
-    chart=chart_png(fig),
-    chart_caption="Taux de départ des trois groupes prioritaires et des autres clients.",
-    recommendations=[
-        ("Ce mois :", f"appeler les clients actifs qui ont le profil du groupe le plus à risque ({pct(grp1.churn_rate)} de départs : fibre, "
-         "sans engagement, première année, sans option) et offrir un mois d'assistance ou de sécurité en ligne à la moitié tirée au hasard ; "
-         "l'autre moitié sert de témoin."),
-        ("Dès la 2e semaine :", "appeler les nouveaux clients fibre avant la fin du premier mois, puis aux mois 2 et 6, "
-         "avec un contrôle de la connexion ; un client sur cinq, tiré au hasard, n'est pas appelé pour mesurer l'effet."),
-        ("Ce trimestre :", f"proposer un contrat d'un an avec un avantage de prix à la moitié des clients fibre actifs plus anciens "
-         "du groupe 3\u00a0; l'autre moitié sert de témoin pour mesurer l'effet."),
-        ("Chercher la cause de la fibre :", "incidents et débits par client, et une question sur le motif de départ à la résiliation."),
+    recommandations=[
+        ("Ce mois-ci, appeler les clients du premier groupe du graphique qui sont encore là,", "et essayer avec eux un mois offert d'assistance technique ou de sécurité en ligne."),
+        ("Appeler chaque nouveau client fibre avant la fin de son premier mois,", "et vérifier que sa connexion marche bien."),
+        ("Essayer un contrat d'un an moins cher avec les clients fibre plus anciens.", "Pour les trois actions, laisser de côté des clients tirés au hasard, puis comparer les départs."),
     ],
-    base_and_limits=(f"Échantillon public IBM Telco : {num(customers)} clients, une photographie, montants en dollars US, entreprise fictive de Californie. "
-                     "IBM parle tantôt d'un mois, tantôt d'un trimestre : les taux comparent des groupes, ce ne sont pas des taux mensuels. "
-                     "En prépayé, il faut d'abord définir le départ. Liens observés, pas des causes ; l'effet des actions reste à mesurer par un test. "
-                     f"Ne pas dépenser de budget de rétention sur les contrats d'un et deux ans ({pct(long_term_rate, 1)} de départs). "
-                     "Analyse et code : github.com/Oladk/telco-churn-analysis."),
+    reserves=[
+        "Les données sont un exemple public d'IBM : une entreprise imaginaire, en dollars. Les chiffres ne valent pas pour un autre opérateur.",
+        "On voit qui part. Pour savoir pourquoi, il faudrait poser la question à chaque client qui s'en va.",
+        "Cette note compare des groupes. Une deuxième étude, dans le même dossier en ligne, classe les clients un par un et donne la liste de ceux à appeler.",
+    ],
+    sources="Source : IBM, échantillon public Telco Customer Churn. Analyse, tableaux et code : github.com/Oladk/telco-churn-analysis",
 )
 print("Livrables écrits dans", OUT)

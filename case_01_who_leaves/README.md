@@ -1,6 +1,6 @@
 # Case 1: who leaves, and where to act first
 
-*Retention series on the IBM Telco data. One dataset, several business questions. Case 1 describes; case 2 ranks the customers to call; case 3 measures what an action changes.*
+*Retention series on the IBM Telco data. One dataset, several business questions. Case 1 describes; case 2 ranks the customers to call; case 3 (planned) will measure what an action changes.*
 
 **Short on time?** Read the [note](note_one_page.md). It takes three minutes.
 
@@ -18,7 +18,7 @@
 
 **It worked if** he can read the note in three minutes and name the three groups to treat, with their size and the first action for each.
 
-**What this case does not claim:** the effect of a retention action. That is case 3.
+**What this case does not claim:** the effect of a retention action. That is case 3 (planned).
 
 ## Method, in plain words
 

@@ -19,7 +19,7 @@
 
 **It worked if** the team can start calling from line 1 without asking a data person what the score means.
 
-**What this case does not claim:** that the calls keep customers. A score predicts who leaves, not who can be kept. That is case 3.
+**What this case does not claim:** that the calls keep customers. A score predicts who leaves, not who can be kept. That is case 3 (planned).
 
 ## Method, in plain words
 
@@ -38,7 +38,9 @@
 | Leavers among 500 calls | 404 with the score (80.8%), 368 with the case 1 rule, about 133 at random |
 | Hidden 20%, 100 calls | 80 leavers with the score (95% interval 71% to 87%), 71 with the rule, 30 at random. AUC 0.846 |
 | 15 comparison rounds | score 80.6% leavers, logistic regression 77.7% (81.8% with curves for tenure and bill), rule 71.7%. The score beat the rule in every round |
-| More calls | calls 501 to 750: 64% leavers; 751 to 1,000: 58%; after 2,000: under 40% |
+| Active customers only (the real use) | expected leavers: 63% of the first 500 calls, 46% of calls 501 to 750, 27% of calls 1,251 to 1,500 |
+| What a call may cost | if one leaver in ten stays a year, at most 59 USD per call for the first 500, 41 for the next 250, 23 for calls 1,251 to 1,500 (revenue, not margin) |
+| Whole file, leavers included | calls 501 to 750: 64% leavers; 751 to 1,000: 58%. This only checks the score: those customers have already left |
 | Calibration | 399 leavers predicted in the 500 calls, 404 actual |
 
 **Why**

@@ -3,7 +3,7 @@
 **The answer in five lines**
 1. Month-to-month fiber customers are 30% of the base and 62% of departures.
 2. Among customers lost in their first year, nearly half left within two months.
-3. With 500 calls, a risk score reaches 404 leavers, a simple rule 368, random calls about 133.
+3. In this file, 500 calls chosen by a risk score reach 404 leavers, a simple rule 368, random calls about 133. Among customers still active, expect about 63 in 100 for the first 500 calls, then 46.
 4. A simple model does as well as a complex one.
 5. Nothing here proves that a call keeps a customer. Only a test with a group not called can.
 

@@ -15,7 +15,8 @@ import pandas as pd
 CASE = Path(__file__).resolve().parent
 ROOT = CASE.parent
 sys.path.insert(0, str(ROOT / "scripts" / "support"))
-from livrables import NAVY, ORANGE, GREY, build_deck, build_memo, chart_png, num, pct  # noqa: E402
+from livrables import build_deck, num, pct  # noqa: E402
+from note_simple import BLUE, CLAIR, SIGNATURE, barres, build_note  # noqa: E402
 
 T, OUT = CASE / "tables", CASE / "livrables"
 CALLS = 500
@@ -57,12 +58,13 @@ opt = lambda m: w("Which option protects (MTM fiber, year 1)", m, "share_left")
 no_sec = (calls.has_security_or_support == "no").mean()
 by_risk = why[(why.question == "Order of the calls") & (why.measure == "by risk")].iloc[0]
 by_rev = why[(why.question == "Order of the calls") & (why.measure == "by revenue at risk")].iloc[0]
-last_250 = lambda k: cap.loc[k, "share_leavers_last_250"]
-# Jusqu'où les appels restent utiles : dernière tranche de 250 où plus d'un appel sur deux joint un partant
-utile = cap[(cap.index > CALLS) & (cap.share_leavers_last_250 > 0.5)]
-limite = int(utile.index.max())
-tranche_min, tranche_max = utile.share_leavers_last_250.min(), utile.share_leavers_last_250.max()
-LIMITE = f"{limite:,}".replace(",", "\u00a0")
+# En usage réel, on appelle des clients encore actifs : part de partants attendue, par tranche d'appels
+actifs = pd.read_csv(T / "capacity_curve_active.csv").set_index("calls")
+valeur = pd.read_csv(T / "call_value.csv").set_index("calls")
+essai = pd.read_csv(T / "test_size.csv").set_index("design").smallest_effect
+att = valeur.expected_leavers
+cout = valeur.max_cost_usd_if_10pct_kept
+effet_1, effet_3 = essai["Case 2 list, 500 called and 125 not"], essai["Case 2 list, three months added"]
 
 
 ic_model, ic_rule = (t_model.ci_low, t_model.ci_high), (t_rule.ci_low, t_rule.ci_high)
@@ -81,7 +83,7 @@ spec = {
     "slides": [
         {"type": "title",
          "title": f"Appels de rétention : un score pour appeler d'abord les {CALLS} clients les plus à risque",
-         "subtitle": "Score de départ construit, testé sur des clients jamais vus, et comparé à la règle simple du diagnostic",
+         "subtitle": "Score de départ construit, vérifié sur des clients mis de côté, et comparé à la règle simple du diagnostic",
          "note": "Étude personnelle sur données publiques, réalisée comme une mission de conseil fictive. "
                  "Ronald Oladé Dossou-Kohi, décembre 2026."},
         {"type": "stats", "title": "Quatre chiffres résument le résultat",
@@ -109,8 +111,8 @@ spec = {
          "bullets": [f"Le score garde le cœur de la règle ({num(kept.customers)} clients, {pct(kept.share_left)} de partants) "
                      f"et en écarte {num(dropped.customers)} ({pct(dropped.share_left)}).",
                      f"Il ajoute {num(added.customers)} clients hors de la règle, très récents, dont {pct(added.share_left)} partent.",
-                     f"Au-delà de {CALLS} appels, les appels restent utiles jusqu'à environ {LIMITE} : chaque tranche de 250 "
-                     f"joint encore plus d'un partant sur deux ({pct(tranche_min)} à {pct(tranche_max)})."],
+                     f"Sur les seuls clients encore actifs, on attend {pct(att['1 to 500'])} de partants pour les {CALLS} premiers appels, "
+                     f"{pct(att['501 to 750'])} pour les 250 suivants."],
          "source": SRC + " Scores calculés hors échantillon, pour chaque client."},
         {"type": "chart", "title": "Toutes les options ne protègent pas : seules l'assistance et la sécurité vont avec le fait de rester",
          "chart": {"kind": "barH", "pct": True,
@@ -136,9 +138,9 @@ spec = {
          "header": ["Action", "Pour qui", "Délai", "Indicateur de suivi"],
          "colW": [4.6, 1.5, 1.0, 1.9],
          "rows": [[f"1. Chaque mois, calculer le score sur les clients actifs, appeler les {CALLS} premiers dans l'ordre et offrir un mois d'assistance ou de sécurité en ligne", "Équipe CRM", "Chaque mois", "Partants parmi les appelés"],
-                  [f"2. Si l'équipe le peut, aller jusqu'à environ {LIMITE} appels ; au-delà, moins d'un appel sur deux joint un partant", "Équipe CRM", "Mois suivant, si capacité", "Partants par tranche de 250 appels"],
+                  [f"2. Au-delà de {CALLS} appels, continuer seulement si l'appel coûte moins qu'il ne rapporte : au plus {num(cout['1 to 500'])} $ pour les {CALLS} premiers, {num(cout['501 to 750'])} $ pour les 250 suivants, si un partant sur dix reste un an", "Équipe CRM", "Mois suivant", "Coût d'un appel, partants retenus"],
                   ["3. Comparer chaque mois les départs annoncés aux départs réels, et ajouter au score les incidents réseau et les appels au support", "Équipe data", "Chaque mois", "Écart entre annoncés et réels"],
-                  [f"4. Étendre la liste à {CALLS * 5 // 4} clients et en tirer 1 sur 5 au hasard comme témoins, sans appel : les {CALLS} appels sont gardés", "Équipe CRM, data", "Dès le 1er mois", "Écart de départs entre appelés et témoins"]],
+                  [f"4. Étendre la liste à {CALLS * 5 // 4} clients et en tirer 1 sur 5 au hasard, sans appel. Un seul tirage pour les deux cas : le groupe 1 du diagnostic est dans cette liste", "Équipe CRM, data", "Dès le 1er mois", "Écart de départs entre appelés et témoins"]],
          "fontSize": 11,
          "source": f"Classer par score fois facture joint {pct(by_rev.monthly_revenue_of_leavers_reached / by_risk.monthly_revenue_of_leavers_reached - 1, 1)} "
                    f"de revenu en plus, mais {num((by_risk.share_left - by_rev.share_left) * CALLS)} partants de moins sur {CALLS} appels."},
@@ -148,9 +150,10 @@ spec = {
              "Un score prévoit qui part, pas qui peut être retenu : certains clients partiront quoi qu'on leur dise.",
              "Entreprise fictive de Californie (échantillon IBM). IBM parle tantôt d'un mois, tantôt d'un trimestre : les taux comparent des groupes, ce ne sont pas des taux mensuels.",
              "En usage réel, le score se calcule sur les clients actifs. En prépayé, il n'y a pas de contrat à résilier : il faut d'abord définir le départ, par exemple 90 jours sans recharge.",
-             "XGBoost et une régression bien réglée se valent (80,6 % et 81,8 % de partants parmi les appelés).",
+             "XGBoost et une régression bien réglée se valent (80,6 % et 81,8 % de partants parmi les appelés). Ses réglages viennent d'un premier essai sur tous les clients : le test est un peu moins indépendant.",
              {"text": "Prochaines étapes", "bold": True},
-             "Cas 3 (prévu) : concevoir un essai avec groupe témoin pour savoir si l'offre retient. Un seul mois ne suffira pas.",
+             "Cas 3 (prévu) : concevoir un essai avec groupe témoin pour savoir si l'offre retient. "
+             f"En un mois, cet essai voit un effet d'au moins {num(effet_1 * 100)} points ; en trois mois cumulés, {num(effet_3 * 100)} points.",
              "Ajouter au score les incidents réseau et les appels au support, s'ils sont disponibles."],
          "source": SRC},
     ],
@@ -158,54 +161,39 @@ spec = {
 build_deck(spec, OUT / "Appels_de_retention_qui_appeler.pptx", "contenu_support_cas2.json")
 
 # ------------------------------------------------------------------ note
-fig, ax = plt.subplots(figsize=(4.2, 2.6))
-k = np.r_[0, cap.index.to_numpy()]
-ax.plot(k, np.r_[0, cap.leavers_reached], color=ORANGE, lw=2.2, label="Score")
-ax.plot(k, k * y.mean(), color=NAVY, lw=2, label="Appels au hasard")
-ax.axvline(CALLS, color=NAVY, lw=0.8, ls=":")
-ax.text(CALLS + 40, cap.leavers_reached.max() * 0.97, f"{CALLS} appels", fontsize=7, color=NAVY)
-for side in ("top", "right"):
-    ax.spines[side].set_visible(False)
-ax.tick_params(labelsize=7.5)
-ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:,.0f}".replace(",", "\u00a0")))
-ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:,.0f}".replace(",", "\u00a0")))
-ax.set_xlabel("Nombre d'appels", fontsize=7.5)
-ax.set_ylabel("Partants joints", fontsize=7.5)
-ax.legend(frameon=False, fontsize=7.5, loc="lower right")
-fig.tight_layout()
+suite = actifs.expected_leavers_last_250.loc[750:1500] * 100
+part = pd.concat([pd.Series({CALLS: att['1 to 500'] * 100}), suite])
+graphique = barres(
+    [f"Les {CALLS} premiers"] + [f"Clients {num(k - 249)} à {num(k)}" for k in suite.index], list(part), [f"{v:.0f} sur 100" for v in part],
+    couleurs=[BLUE if k <= CALLS else CLAIR for k in part.index], hauteur=1.95)
 
-build_memo(
+build_note(
     OUT / "Note_appels_de_retention.pdf",
-    title="Note : qui appeler en premier pour retenir les clients",
-    topic="Rétention des clients", date="13 décembre 2026",
-    to="Responsable de l'équipe CRM, opérateur télécom (mission fictive)",
-    sender="Ronald Oladé Dossou-Kohi, analyste",
-    subject="Score de départ : quels clients appeler chaque mois",
-    bottom_line=(f"Chaque mois, appeler les {CALLS} clients actifs au score le plus élevé. Sur des clients jamais vus, "
-                 f"<b class=\"o\">{pct(t_model.share_leavers)} des appels joignaient un partant</b>, contre "
-                 f"{pct(t_rule.share_leavers)} avec la règle simple du diagnostic et {pct(t_rand.share_leavers)} au hasard."),
-    findings=[
-        ("Le score joint plus de partants que la règle, avec une marge nette mais modeste.",
-         f"{num(model_500)} partants en {CALLS} appels, contre {num(rule_500)} pour la règle. Sur des clients jamais vus : "
-         f"{num(t_model.leavers_reached)} sur 100 contre {num(t_rule.leavers_reached)}, un écart que ce test seul ne suffit pas à confirmer "
-         f"(intervalles de {pct(ic_model[0])} à {pct(ic_model[1])} et de {pct(ic_rule[0])} à {pct(ic_rule[1])}) ; les {len(gain)} tours de comparaison le confirment : le score les gagne tous."),
-        ("Les appels au-delà de 500 restent utiles", f"jusqu'à environ {LIMITE} : chaque tranche de 250 appels joint encore "
-         f"plus d'un partant sur deux ({pct(tranche_min)} à {pct(tranche_max)})."),
-        ("Le score dit ce qu'il annonce.", f"Pour les {CALLS} appels, il prévoyait {num(predicted)} départs ; il y en a eu "
-         f"{num(model_500)}. L'équipe peut planifier sa charge à partir des scores."),
+    titre=f"Télécom : appeler chaque mois les {CALLS} clients les plus près de partir, et bien calculer avant d'en appeler plus",
+    qui=SIGNATURE + "J'ai construit une formule qui estime le risque de départ de chaque client, puis je l'ai vérifiée sur des clients mis de côté. Outils : Python, Excel.",
+    question=f"Un opérateur télécom (exemple fictif d'IBM) a perdu un client sur quatre. Son équipe peut appeler {CALLS} clients par mois pour les convaincre de rester. "
+             "Lesquels choisir, et serait-il utile d'en appeler davantage ?",
+    reponse=f"<b>Appeler les {CALLS} clients que la formule juge les plus risqués.</b> Sur 100 d'entre eux, environ {num(att['1 to 500'] * 100)} devraient partir. "
+            f"Du {CALLS + 1}e au 750e client, c'est {num(att['501 to 750'] * 100)} sur 100, et cela continue de baisser. Plus on descend dans la liste, plus on appelle des gens qui seraient restés de toute façon.",
+    graphique_titre="Sur 100 clients appelés, combien devraient partir ? (clients encore abonnés, du plus au moins risqué)",
+    graphique=graphique,
+    constats=[
+        ("La formule trouve bien ceux qui partent.", f"Je l'ai essayée sur des clients dont on connaît déjà la suite. Parmi les 100 qu'elle jugeait les plus risqués, {num(t_model.leavers_reached)} étaient partis, contre {num(t_rand.leavers_reached)} au hasard. "
+         f"Dans la vraie liste, on tombe à {num(att['1 to 500'] * 100)}, car une partie des clients les plus fragiles a déjà quitté l'opérateur."),
+        ("Une règle simple marche aussi, mais un peu moins bien :", f"{num(t_rule.leavers_reached)} partis sur 100, contre {num(t_model.leavers_reached)} pour la formule. Elle consiste à prendre les clients avec la fibre, sans engagement, dans leur première année, et sans aucune option de protection (sécurité en ligne, sauvegarde, assistance, appareil). "
+         "L'ordre reste le même dans tous mes essais."),
+        ("Les clients à appeler sont peu protégés.", f"{pct(no_sec)} n'ont ni assistance technique ni sécurité en ligne. Or les clients qui ont l'une des deux partent moins."),
     ],
-    chart=chart_png(fig),
-    chart_caption="Partants joints selon le nombre d'appels, avec le score et au hasard.",
-    recommendations=[
-        ("Chaque mois :", f"calculer le score sur les clients actifs, appeler les {CALLS} premiers et offrir un mois d'assistance technique ou de sécurité en ligne : "
-         f"{pct(no_sec)} n'en ont aucune, et ce sont les deux seules options qui vont avec le fait de rester."),
-        ("Si l'équipe le peut :", f"aller jusqu'à environ {LIMITE} appels, et comparer chaque mois les départs annoncés aux départs réels."),
-        ("Mesurer l'effet :", f"étendre la liste à {CALLS * 5 // 4} clients et en tirer 1 sur 5 au hasard, sans appel. C'est la seule façon de savoir si les appels retiennent."),
+    recommandations=[
+        ("Chaque mois, refaire la liste et appeler les " + str(CALLS) + " premiers.", "Essayer avec eux un mois offert d'assistance technique ou de sécurité en ligne."),
+        (f"Prendre {CALLS * 5 // 4} noms et en laisser {CALLS // 4}, tirés au hasard, sans appel.", "En comparant les départs des deux groupes pendant trois mois, on saura si les appels servent."),
+        (f"Appeler les 250 suivants seulement si un appel, cadeau compris, coûte nettement moins de {num(cout['501 to 750'])} $.", "C'est ce qu'il ferait encaisser en moyenne, si l'on retenait pour un an un partant sur dix."),
     ],
-    base_and_limits=("Échantillon public IBM Telco : 7 043 clients, une photographie d'une entreprise fictive de Californie. Modèle choisi sur 80 % des "
-                     "clients et jugé une fois sur les 20 % restants. Un score prévoit qui part, pas qui peut être retenu. Parmi les appelés, "
-                     "partants et non partants se ressemblent : des données d'usage et d'incidents amélioreraient le score. "
-                     f"Dans cet échantillon, la liste sert à vérifier le score : {num(deja_partis)} des {CALLS} sont déjà partis. "
-                     "Analyse et code : github.com/Oladk/telco-churn-analysis."),
+    reserves=[
+        "L'entreprise est imaginaire et les montants sont en dollars. Seule la méthode peut servir ailleurs.",
+        "La formule dit qui risque de partir. Elle ne dit pas qui acceptera de rester.",
+        "Avec des cartes prépayées, comme souvent en Afrique, un client part sans prévenir. Il faut d'abord fixer une règle, par exemple 90 jours sans recharge.",
+    ],
+    sources="Source : IBM, échantillon public Telco Customer Churn. Analyse, tableaux et code : github.com/Oladk/telco-churn-analysis",
 )
 print("Livrables écrits dans", OUT)

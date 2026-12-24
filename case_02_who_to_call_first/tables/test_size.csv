@@ -1,0 +1,4 @@
+design,called,not_called,smallest_effect
+"Case 1 group alone, half and half",69,68,0.23583065521866847
+"Case 2 list, 500 called and 125 not",500,125,0.139378603004152
+"Case 2 list, three months added",1500,375,0.08022286923892663

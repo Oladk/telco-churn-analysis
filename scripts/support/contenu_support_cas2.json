@@ -8,7 +8,7 @@
   {
    "type": "title",
    "title": "Appels de rétention : un score pour appeler d'abord les 500 clients les plus à risque",
-   "subtitle": "Score de départ construit, testé sur des clients jamais vus, et comparé à la règle simple du diagnostic",
+   "subtitle": "Score de départ construit, vérifié sur des clients mis de côté, et comparé à la règle simple du diagnostic",
    "note": "Étude personnelle sur données publiques, réalisée comme une mission de conseil fictive. Ronald Oladé Dossou-Kohi, décembre 2026."
   },
   {
@@ -94,7 +94,7 @@
    "bullets": [
     "Le score garde le cœur de la règle (293 clients, 84 % de partants) et en écarte 226 (61 %).",
     "Il ajoute 207 clients hors de la règle, très récents, dont 77 % partent.",
-    "Au-delà de 500 appels, les appels restent utiles jusqu'à environ 1 500 : chaque tranche de 250 joint encore plus d'un partant sur deux (51 % à 64 %)."
+    "Sur les seuls clients encore actifs, on attend 63 % de partants pour les 500 premiers appels, 46 % pour les 250 suivants."
    ],
    "source": "Source : IBM, échantillon public Telco Customer Churn (7 043 clients, une photographie, montants en dollars US) ; calculs de l'auteur. Scores calculés hors échantillon, pour chaque client."
   },
@@ -204,10 +204,10 @@
      "Partants parmi les appelés"
     ],
     [
-     "2. Si l'équipe le peut, aller jusqu'à environ 1 500 appels ; au-delà, moins d'un appel sur deux joint un partant",
+     "2. Au-delà de 500 appels, continuer seulement si l'appel coûte moins qu'il ne rapporte : au plus 59 $ pour les 500 premiers, 41 $ pour les 250 suivants, si un partant sur dix reste un an",
      "Équipe CRM",
-     "Mois suivant, si capacité",
-     "Partants par tranche de 250 appels"
+     "Mois suivant",
+     "Coût d'un appel, partants retenus"
     ],
     [
      "3. Comparer chaque mois les départs annoncés aux départs réels, et ajouter au score les incidents réseau et les appels au support",
@@ -216,7 +216,7 @@
      "Écart entre annoncés et réels"
     ],
     [
-     "4. Étendre la liste à 625 clients et en tirer 1 sur 5 au hasard comme témoins, sans appel : les 500 appels sont gardés",
+     "4. Étendre la liste à 625 clients et en tirer 1 sur 5 au hasard, sans appel. Un seul tirage pour les deux cas : le groupe 1 du diagnostic est dans cette liste",
      "Équipe CRM, data",
      "Dès le 1er mois",
      "Écart de départs entre appelés et témoins"
@@ -236,12 +236,12 @@
     "Un score prévoit qui part, pas qui peut être retenu : certains clients partiront quoi qu'on leur dise.",
     "Entreprise fictive de Californie (échantillon IBM). IBM parle tantôt d'un mois, tantôt d'un trimestre : les taux comparent des groupes, ce ne sont pas des taux mensuels.",
     "En usage réel, le score se calcule sur les clients actifs. En prépayé, il n'y a pas de contrat à résilier : il faut d'abord définir le départ, par exemple 90 jours sans recharge.",
-    "XGBoost et une régression bien réglée se valent (80,6 % et 81,8 % de partants parmi les appelés).",
+    "XGBoost et une régression bien réglée se valent (80,6 % et 81,8 % de partants parmi les appelés). Ses réglages viennent d'un premier essai sur tous les clients : le test est un peu moins indépendant.",
     {
      "text": "Prochaines étapes",
      "bold": true
     },
-    "Cas 3 (prévu) : concevoir un essai avec groupe témoin pour savoir si l'offre retient. Un seul mois ne suffira pas.",
+    "Cas 3 (prévu) : concevoir un essai avec groupe témoin pour savoir si l'offre retient. En un mois, cet essai voit un effet d'au moins 14 points ; en trois mois cumulés, 8 points.",
     "Ajouter au score les incidents réseau et les appels au support, s'ils sont disponibles."
    ],
    "source": "Source : IBM, échantillon public Telco Customer Churn (7 043 clients, une photographie, montants en dollars US) ; calculs de l'auteur."

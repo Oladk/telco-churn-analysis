@@ -252,6 +252,49 @@ print("\nCalls and leavers reached:")
 print(capacity.round(3).to_string(index=False))
 
 
+# The curve above counts customers who have already left. In real use the team calls active customers.
+# Their expected share of leavers is the mean score (the score is well calibrated, see the deciles).
+active = np.where(y == 0)[0]
+active_order = active[np.argsort(-oof[active], kind="stable")]
+blocks = []
+for k in range(250, 2001, 250):
+    block = active_order[k - 250:k]
+    blocks.append({"calls": k, "expected_leavers_last_250": oof[block].mean(),
+                   "expected_leavers_all_calls": oof[active_order[:k]].mean(), "mean_bill": bill[block].mean()})
+blocks = pd.DataFrame(blocks)
+blocks.to_csv(TAB / "capacity_curve_active.csv", index=False)
+print("\nActive customers only, expected share of leavers:")
+print(blocks.round(3).to_string(index=False))
+
+# What a call may cost at most: chance of leaving x share of leavers the call keeps x 12 months of bill.
+# This is revenue, not margin. The share kept is unknown before the test.
+value = pd.DataFrame([{"calls": f"{a + 1} to {b}", "expected_leavers": oof[active_order[a:b]].mean(),
+                       **{f"max_cost_usd_if_{int(kept_share * 100)}pct_kept":
+                          (oof[active_order[a:b]] * bill[active_order[a:b]]).mean() * 12 * kept_share for kept_share in (0.05, 0.10, 0.20)}}
+                      for a, b in ((0, 500), (500, 750), (750, 1000), (1250, 1500))])
+value.to_csv(TAB / "call_value.csv", index=False)
+print(value.round(2).to_string(index=False))
+
+
+# The smallest effect a test can see (80% power, 5% level), for several designs.
+def smallest_effect(p, called, not_called):
+    h = (stats.norm.ppf(0.975) + stats.norm.ppf(0.8)) * np.sqrt(1 / called + 1 / not_called)
+    return p - np.sin(np.arcsin(np.sqrt(p)) - h / 2) ** 2
+
+
+rule_active = np.where(rule & (y == 0))[0]
+base_625 = oof[active_order[:625]].mean()
+half = len(rule_active) // 2
+power = pd.DataFrame([
+    ("Case 1 group alone, half and half", len(rule_active) - half, half, smallest_effect(oof[rule_active].mean(), len(rule_active) - half, half)),
+    ("Case 2 list, 500 called and 125 not", 500, 125, smallest_effect(base_625, 500, 125)),
+    ("Case 2 list, three months added", 1500, 375, smallest_effect(base_625, 1500, 375)),
+], columns=["design", "called", "not_called", "smallest_effect"])
+power.to_csv(TAB / "test_size.csv", index=False)
+print(power.round(3).to_string(index=False))
+print(f"Active customers of the case 1 group: {len(rule_active)}, in the 625: {np.isin(rule_active, active_order[:625]).sum()}")
+
+
 # 6. Why? ------------------------------------------------------------------------
 
 why = []

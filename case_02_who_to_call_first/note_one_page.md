@@ -6,8 +6,8 @@
 
 ## Three findings
 
-1. **The score finds more leavers than the rule, by a clear but modest margin.** Among 500 calls, the score reaches 404 leavers, the case 1 rule 368, random calls about 133. On customers the model never saw during its choice, it reached 80 leavers in 100 calls, against 71 for the rule and 30 at random. In the 15 comparison rounds on the other customers, the score beat the rule every time, by 9 points on average (1 to 19 points).
-2. **Calls beyond 500 are still worth making, up to about 1,500.** Up to that point, more than one call in two reaches a leaver (64% for calls 501 to 750, 58% for calls 751 to 1,000). After 2,000 calls, fewer than 4 in 10 do.
+1. **The score finds more leavers than the rule, by a clear but modest margin.** Among 500 calls, the score reaches 404 leavers, the case 1 rule 368, random calls about 133. On the 20% of customers set aside, it reached 80 leavers in 100 calls, against 71 for the rule and 30 at random. In the 15 comparison rounds on the other customers, the score beat the rule every time, by 9 points on average (1 to 19 points).
+2. **500 calls is about the right number.** The team calls customers who are still active. Among them, the score expects 63% of leavers in the first 500 calls, 46% in calls 501 to 750 and 27% in calls 1,251 to 1,500. A first version of this note said calls were useful up to 1,500: that curve counted customers who had already left.
 3. **The score means what it says.** A group scored 0.6 has about 6 in 10 leavers. For the 500 calls, the scores predicted 399 leavers; there were 404. The team can plan its workload and its offers from the scores.
 
 ![Leavers reached by number of calls](figures/01_calls_and_leavers_reached.png)
@@ -24,9 +24,18 @@
 ## Four actions
 
 1. **Each month:** score the active customers, call the 500 highest in order and offer one free month of technical support or online security (95% of the list has neither). The published list, [`call_list_500.csv`](tables/call_list_500.csv), only checks the score: 404 of its 500 customers have already left. Each line gives the score and the three main reasons.
-2. **If the team can do more:** go up to about 1,500 calls, the point where fewer than one call in two reaches a leaver.
+2. **Beyond 500 calls:** go on only while a call costs less than it brings (table below).
 3. **Every month:** rerun the score on active customers and check that the predicted number of leavers matches the actual one.
-4. **Extend the list to 625 customers and draw 125 at random who are not called.** Comparing the two groups is the only way to know whether the calls keep customers. One month will not be enough: add up several months. Designing this test is case 3 (planned).
+4. **Extend the list to 625 customers and draw 125 at random who are not called.** Comparing the two groups is the only way to know whether the calls keep customers. This is the only draw: the first group of case 1 is almost entirely in this list. One month shows an effect of 14 points or more, three months added together 8 points. Designing this test is case 3 (planned).
+
+**What a call may cost at most**, in USD, by share of leavers the call would keep for a year (unknown before the test; revenue, not margin):
+
+| Calls | Expected leavers | 5% kept | 10% kept | 20% kept |
+|---|---:|---:|---:|---:|
+| 1 to 500 | 63% | 29 | 59 | 117 |
+| 501 to 750 | 46% | 21 | 41 | 82 |
+| 751 to 1,000 | 38% | 17 | 34 | 68 |
+| 1,251 to 1,500 | 27% | 12 | 23 | 46 |
 
 **The order by revenue, if the goal is money rather than customers:** ranking by score times bill reaches 5.9% more monthly revenue among leavers (34,845 USD against 32,913), but 20 fewer leavers in the 500 calls.
 

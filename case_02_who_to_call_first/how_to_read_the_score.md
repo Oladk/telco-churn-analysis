@@ -10,7 +10,7 @@ A number between 0 and 1 for each customer. It is the chance that this customer 
 
 ## How to use the list
 
-1. **Call in the order of the list.** Line 1 has the highest score. The first 250 calls reach about 9 leavers in 10; calls 251 to 500 reach about 7 in 10.
+1. **Call in the order of the list.** Line 1 has the highest score. Among active customers, expect about 7 future leavers in 10 for the first 250 calls, and between 5 and 6 in 10 for calls 251 to 500.
 2. **Read the three reasons before calling.** They tell you what pushes this score up, for example "1 month with us; internet: Fiber optic; contract: Month-to-month". On most lines they are these same three: they make most of the risk. Open the call on the customer's situation, not on the score.
 3. **Match the offer to the line.**
 
@@ -27,7 +27,7 @@ A number between 0 and 1 for each customer. It is the chance that this customer 
 ## What the score cannot do
 
 - **It cannot see the customer's experience.** It knows the contract, not the outages, the complaints or a neighbour's better offer. Two customers with the same contract and the same bill get almost the same score, even if one is happy and the other is not.
-- **It does not know who can be kept.** Some customers at the top will leave whatever we say. Others lower down might have stayed with one call. Only the test with a group not called will tell (case 3).
+- **It does not know who can be kept.** Some customers at the top will leave whatever we say. Others lower down might have stayed with one call. Only the test with a group not called will tell (case 3, planned).
 - **It ages.** It is recomputed every month on active customers. A score from three months ago is out of date.
 
 ## The columns of `call_list_500.csv`

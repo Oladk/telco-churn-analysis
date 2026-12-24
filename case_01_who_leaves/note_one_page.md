@@ -34,9 +34,9 @@ These departures also carry 72% of the monthly revenue lost.
 
 ## Four actions, to test before rolling out
 
-1. **Group 1, this month:** call active customers with this profile (137 here; the other 382 have already left). Offer half of them, drawn at random, one free month of technical support or online security. Offer automatic payment as a convenience only: the data does not show it keeps customers.
-2. **Group 2 and every new fiber customer, from week 2:** a check-in call before the end of the first month, then at month 2 and month 6, with a check of the connection quality.
-3. **Group 3, this quarter:** offer a move to a one-year contract with a price advantage. Send it to half of the active customers only (693 here), drawn at random, so the effect can be measured against the other half.
+1. **Group 1, this month:** call active customers with this profile (137 here; the other 382 have already left). Offer one free month of technical support or online security. 131 of these 137 are also in the case 2 list: make one single random draw for both, the one of case 2 (one customer in five is not called). Tested alone, half against half, this group would only show an effect above 23 points. Offer automatic payment as a convenience only: the data does not show it keeps customers.
+2. **Group 2 and every new fiber customer, from week 2:** a check-in call before the end of the first month, then at month 2 and month 6, with a check of the connection quality. One customer in five, drawn at random, is not called, to measure the effect.
+3. **Group 3, this quarter:** offer a move to a one-year contract with a price advantage. Send it to half of the active customers only (693 here, minus those already in the case 2 list), drawn at random, so the effect can be measured against the other half.
 4. **Find the fiber cause:** ask the network team for incidents and speed tests per fiber customer, and add one reason-for-leaving question to the cancellation call (price, quality, competitor offer).
 
 Do not spend retention budget on one- and two-year contract customers: 3,168 customers, 6.8% churn.
@@ -46,6 +46,6 @@ Do not spend retention budget on one- and two-year contract customers: 3,168 cus
 - **One snapshot, and an unclear window.** IBM describes the departure window as a month in one place and a quarter in another. The rates compare groups. They are not monthly churn rates.
 - **Association, not cause.** The checks above rule out some explanations (the bill, the payment method alone) but cannot prove the others.
 - **Sample data.** An IBM sample about a fictional company in California, amounts in US dollars. The method carries over to other markets; the numbers do not. In a prepaid market there is no contract to cancel: "leaving" must first be defined, for example 90 days without a top-up.
-- **The effect of each action is unknown.** It will be measured by tests, starting with action 3 (case 3 of this series).
+- **The effect of each action is unknown.** It will be measured by tests, starting with action 3 (case 3 of this series, planned).
 
 *Every number comes from `diagnostic.py`, in this folder.*

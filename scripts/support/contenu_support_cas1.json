@@ -239,10 +239,10 @@
    ],
    "rows": [
     [
-     "1. Appeler les clients actifs du profil du groupe 1 (137 ici) et offrir un mois d'assistance ou de sécurité en ligne à la moitié tirée au hasard ; l'autre moitié sert de témoin",
+     "1. Appeler les clients actifs du profil du groupe 1 (137 ici) et offrir un mois d'assistance ou de sécurité en ligne. 131 sont aussi dans la liste du cas 2 : un seul tirage au sort, celui du cas 2 (un client sur cinq sans appel)",
      "Service client",
      "Ce mois",
-     "Écart de départs entre les deux moitiés"
+     "Écart de départs entre appelés et non appelés"
     ],
     [
      "2. Appeler les nouveaux clients fibre avant la fin du 1er mois, puis aux mois 2 et 6, avec un contrôle de la connexion ; un client sur cinq, tiré au hasard, sans appel",
@@ -251,7 +251,7 @@
      "Départs des 2 premiers mois, appelés contre non appelés"
     ],
     [
-     "3. Proposer un contrat d'un an avec un avantage de prix à la moitié des clients actifs du groupe 3 (693 ici), l'autre moitié servant de témoin",
+     "3. Proposer un contrat d'un an avec un avantage de prix à la moitié des clients actifs du groupe 3 (693 ici, moins ceux de la liste du cas 2), l'autre moitié servant de témoin",
      "Marketing",
      "Ce trimestre",
      "Écart de départs entre les deux moitiés"
