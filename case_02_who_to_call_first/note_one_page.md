@@ -2,12 +2,12 @@
 
 **To:** CRM team lead · **From:** Ronald Oladé Dossou-Kohi, data analyst · **Data:** IBM Telco sample, 7,043 customers, one snapshot
 
-**In one line:** call the 500 customers with the highest score, in the order of the list. About 8 in 10 of them are leavers, against 7 in 10 with the simple rule from case 1 and 3 in 10 at random.
+**In one line:** each month, score the active customers and call the 500 highest. In this file, about 8 in 10 of the 500 highest scores are leavers, against 7 in 10 with the simple rule from case 1 and 3 in 10 at random.
 
 ## Three findings
 
 1. **The score finds more leavers than the rule, by a clear but modest margin.** Among 500 calls, the score reaches 404 leavers, the case 1 rule 368, random calls about 133. On customers the model never saw during its choice, it reached 80 leavers in 100 calls, against 71 for the rule and 30 at random. In the 15 comparison rounds on the other customers, the score beat the rule every time, by 9 points on average (1 to 19 points).
-2. **Calls beyond 500 are still worth making, up to about 1,000.** Calls 501 to 750 still reach 64% leavers, calls 751 to 1,000 reach 58%. After 2,000 calls, fewer than 4 in 10 are leavers.
+2. **Calls beyond 500 are still worth making, up to about 1,500.** Up to that point, more than one call in two reaches a leaver (64% for calls 501 to 750, 58% for calls 751 to 1,000). After 2,000 calls, fewer than 4 in 10 do.
 3. **The score means what it says.** A group scored 0.6 has about 6 in 10 leavers. For the 500 calls, the scores predicted 399 leavers; there were 404. The team can plan its workload and its offers from the scores.
 
 ![Leavers reached by number of calls](figures/01_calls_and_leavers_reached.png)
@@ -23,19 +23,19 @@
 
 ## Four actions
 
-1. **This month:** call the 500 customers in the order of [`call_list_500.csv`](tables/call_list_500.csv). Each line gives the score and the three main reasons. 95% of them have neither technical support nor security: offer one free month of it.
-2. **If the team can do more:** go to 1,000 calls. Beyond 2,000, fewer than 4 calls in 10 reach a leaver.
+1. **Each month:** score the active customers, call the 500 highest in order and offer one free month of technical support or online security (95% of the list has neither). The published list, [`call_list_500.csv`](tables/call_list_500.csv), only checks the score: 404 of its 500 customers have already left. Each line gives the score and the three main reasons.
+2. **If the team can do more:** go up to about 1,500 calls, the point where fewer than one call in two reaches a leaver.
 3. **Every month:** rerun the score on active customers and check that the predicted number of leavers matches the actual one.
-4. **Keep 1 customer in 5 from the list uncalled, drawn at random.** Comparing the two groups is the only way to know whether the calls keep customers. That is case 3.
+4. **Extend the list to 625 customers and draw 125 at random who are not called.** Comparing the two groups is the only way to know whether the calls keep customers. One month will not be enough: add up several months. Designing this test is case 3 (planned).
 
 **The order by revenue, if the goal is money rather than customers:** ranking by score times bill reaches 5.9% more monthly revenue among leavers (34,845 USD against 32,913), but 20 fewer leavers in the 500 calls.
 
 ## Limits
 
 - **A score predicts who leaves, not who can be kept.** Some of the highest-risk customers may leave whatever is said. Only the test of action 4 will tell.
-- **One snapshot, one month.** The source counts as churners the customers who left within the last month, and records their profile at that time. In real use, the score is computed on active customers from last month's data. The rates compare customers; they are not a monthly forecast.
-- **Sample data.** IBM's public, North American sample, amounts in US dollars. The method carries over to other markets; the numbers do not.
-- **The choice of XGBoost over the logistic regression rests on 15 overlapping rounds**, so its margin (2.8 points) is a little less certain than its interval says. Either model would serve the team; the logistic regression stays the reference.
+- **One snapshot, and an unclear window.** IBM describes the departure window as a month in one place and a quarter in another. The rates compare groups. They are not monthly churn rates. In real use, the score is computed on active customers from last month's data.
+- **Sample data.** An IBM sample about a fictional company in California, amounts in US dollars. The method carries over to other markets; the numbers do not. In a prepaid market there is no contract to cancel: "leaving" must first be defined, for example 90 days without a top-up.
+- **A simple model does as well.** The first interval was too narrow because the rounds overlap. Corrected, it runs from -0.2 to +5.8 points, so the rule would have kept the logistic regression. With curves for tenure and bill, that model reaches 81.8% leavers against 80.6% for XGBoost: a tie. The published XGBoost list is kept because the hidden customers had already been used.
 - **The hidden 20% was not entirely unseen.** The XGBoost settings come from a short first exploration on all customers. The settings tried gave almost the same results (AUC 0.858 to 0.860), so the effect on the test is small, but the test is a little less independent than a fully sealed one.
 
 *Every number comes from `score.py`, in this folder.*

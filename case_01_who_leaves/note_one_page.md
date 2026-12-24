@@ -25,7 +25,7 @@ These departures also carry 72% of the monthly revenue lost.
 
 ## Why they leave: what the data can and cannot say
 
-- **They leave very early.** 62% of customers in their first month left, against 32.5% at month 12. Of all first-year leavers, 37% left after one month and 49% within two. Waiting until month 3 to call is too late.
+- **They leave very early.** Of all first-year leavers, 37% left after one month and 49% within two. Waiting until month 3 to call is too late.
 - **For fiber, the service and its price cannot be told apart.** At equal contract, tenure, options and payment method, fiber still loses 42% against 25% for DSL. In this file the bill is set by the package, and for the same package fiber costs about 25 USD more a month. So the gap may come from the fiber service, from that price difference, or from competing offers: this file cannot say which. Among month-to-month fiber customers, a higher bill (more options) does not go with more departures: 50% for the highest bills against 63% for the lowest.
 - **Protection and support options go with staying, at equal tenure.** Month-to-month fiber customers in their first year leave at 74% with no option, 64% with two. After four years, 13% leave with technical support against 34% without. Customers who choose options may simply be more engaged, so this needs a test.
 - **Electronic check is mostly a marker, not a lever.** Among month-to-month customers, electronic check payers are more often on fiber (71% against 41%) and more often seniors (28% against 15%). Overall they leave at 45% against 17% for the other methods. At equal contract, service, tenure and options, the others would leave at 36.5%: the gap drops from 28 points to 9. Among month-to-month fiber customers in their first year, it almost disappears (71% against 68%). Mailed check, also paid by hand, does as well as automatic payment.
@@ -34,18 +34,18 @@ These departures also carry 72% of the monthly revenue lost.
 
 ## Four actions, to test before rolling out
 
-1. **Group 1, this month:** call the 519 customers and offer one free month of technical support or online security. Offer automatic payment as a convenience only: the data does not show it keeps customers.
+1. **Group 1, this month:** call active customers with this profile (137 here; the other 382 have already left). Offer half of them, drawn at random, one free month of technical support or online security. Offer automatic payment as a convenience only: the data does not show it keeps customers.
 2. **Group 2 and every new fiber customer, from week 2:** a check-in call before the end of the first month, then at month 2 and month 6, with a check of the connection quality.
-3. **Group 3, this quarter:** offer a move to a one-year contract with a price advantage. Send the offer to half of the group only, so the effect can be measured against the other half.
+3. **Group 3, this quarter:** offer a move to a one-year contract with a price advantage. Send it to half of the active customers only (693 here), drawn at random, so the effect can be measured against the other half.
 4. **Find the fiber cause:** ask the network team for incidents and speed tests per fiber customer, and add one reason-for-leaving question to the cancellation call (price, quality, competitor offer).
 
 Do not spend retention budget on one- and two-year contract customers: 3,168 customers, 6.8% churn.
 
 ## Limits
 
-- **One snapshot, one month.** The source counts as churners the customers who left within the last month. 26.5% in one month is far above what real operators see: use the rates to compare groups, not as a forecast.
+- **One snapshot, and an unclear window.** IBM describes the departure window as a month in one place and a quarter in another. The rates compare groups. They are not monthly churn rates.
 - **Association, not cause.** The checks above rule out some explanations (the bill, the payment method alone) but cannot prove the others.
-- **Sample data.** IBM's public, North American sample, amounts in US dollars. The method carries over to other markets; the numbers do not.
+- **Sample data.** An IBM sample about a fictional company in California, amounts in US dollars. The method carries over to other markets; the numbers do not. In a prepaid market there is no contract to cancel: "leaving" must first be defined, for example 90 days without a top-up.
 - **The effect of each action is unknown.** It will be measured by tests, starting with action 3 (case 3 of this series).
 
 *Every number comes from `diagnostic.py`, in this folder.*

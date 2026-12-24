@@ -1,6 +1,6 @@
 # Case 2: who to call first
 
-*Retention series on the IBM Telco data. One dataset, several business questions. Case 1 describes; case 2 ranks the customers to call; case 3 measures what an action changes.*
+*Retention series on the IBM Telco data. One dataset, several business questions. Case 1 describes; case 2 ranks the customers to call; case 3 (planned) designs the test that will say whether the offer works.*
 
 **Short on time?** Read the [note](note_one_page.md). It takes three minutes.
 
@@ -25,7 +25,7 @@
 
 1. **Hide 20% of customers** before anything else. They are used once, at the very end, to check the chosen method.
 2. **Compare three ways to pick the 500 calls** on the other 80%, in 15 rounds: each round learns on part of the customers and is checked on the rest. The three ways are the simple rule from case 1, a logistic regression and XGBoost.
-3. **Set the choice rule in advance:** keep the logistic regression, the simpler model, unless XGBoost reaches more leavers among the calls with a 95% interval above zero. It did (+2.8 points, interval +1.7 to +4.1), so XGBoost is kept, with fixed, modest settings. Those settings come from a short first exploration that looked at all customers, the hidden 20% included; the settings tried gave almost the same AUC (0.858 to 0.860), so the test stays a fair check, but not a fully sealed one.
+3. **Set the choice rule in advance:** keep the logistic regression, the simpler model, unless XGBoost reaches more leavers among the calls with a 95% interval above zero. It did (+2.8 points, interval +1.7 to +4.1), so XGBoost was kept, with fixed, modest settings. A later check changes the reading: the first interval was too narrow because the rounds overlap. Corrected, it runs from -0.2 to +5.8 points, so the rule would have kept the logistic regression. With curves for tenure and bill, that model reaches 81.8% leavers against 80.6% for XGBoost: a tie. The published XGBoost list is kept because the hidden customers had already been used. Those settings come from a short first exploration that looked at all customers, the hidden 20% included; the settings tried gave almost the same AUC (0.858 to 0.860), so the test stays a fair check, but not a fully sealed one.
 4. **Judge on what the team will live with:** the share of leavers among the calls, not only the AUC. The number of calls comes from the team's capacity (500 of 7,043 customers, 7.1%), not from a threshold tuned on the test set.
 5. **Check the score means what it says:** customers grouped by score, predicted against actual share of leavers.
 6. **Ask why:** whom the score adds to the rule and whom it drops, which protection option goes with staying, why leavers and stayers in the list look alike, and what changes if calls are ranked by revenue.
@@ -37,7 +37,7 @@
 |---|---|
 | Leavers among 500 calls | 404 with the score (80.8%), 368 with the case 1 rule, about 133 at random |
 | Hidden 20%, 100 calls | 80 leavers with the score (95% interval 71% to 87%), 71 with the rule, 30 at random. AUC 0.846 |
-| 15 comparison rounds | score 80.6% leavers, logistic regression 77.7%, rule 71.7%. The score beat the rule in every round |
+| 15 comparison rounds | score 80.6% leavers, logistic regression 77.7% (81.8% with curves for tenure and bill), rule 71.7%. The score beat the rule in every round |
 | More calls | calls 501 to 750: 64% leavers; 751 to 1,000: 58%; after 2,000: under 40% |
 | Calibration | 399 leavers predicted in the 500 calls, 404 actual |
 
@@ -57,9 +57,9 @@
 
 All tables: [`tables/`](tables).
 
-## What changed from the 2025 version
+## What changed from the first version
 
-The [first model of this repository](../README.md) chose its threshold on the test set and reported results that could not be checked again. Here the test set is hidden first and used once, the choice rule is written before the comparison, the number of calls comes from the team's capacity, and the simple rule from case 1 is the bar to beat.
+The [first model of this repository](../archive/first_version/) chose its threshold on the test set and reported results that could not be checked again. Here the test set is hidden first and used once, the choice rule is written before the comparison, the number of calls comes from the team's capacity, and the simple rule from case 1 is the bar to beat.
 
 ## Files
 

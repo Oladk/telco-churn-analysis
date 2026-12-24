@@ -55,7 +55,7 @@
     "bullets": [
      "7 043 clients, dont 1 869 partis (26,5 %)",
      "Contrat, ancienneté, services, options, mode de paiement, facture",
-     "Une photographie : sont comptés comme partis les clients sortis le dernier mois",
+     "Une photographie d'une entreprise fictive de Californie, fournie par IBM",
      "Taux comparés avec un intervalle de confiance à 95 %"
     ]
    },
@@ -216,11 +216,11 @@
    },
    "heading": "Ce qu'il faut retenir",
    "bullets": [
-    "62 % des clients au premier mois partent : appeler au 3e mois, c'est trop tard.",
+    "Appeler au 3e mois, c'est trop tard : près de la moitié de ces départs ont déjà eu lieu.",
     "Les options d'assistance et de sécurité vont avec le fait de rester, à ancienneté égale : à tester.",
     "Le chèque électronique est surtout un marqueur de profil : à profil égal, l'écart passe de 28 à 9 points."
    ],
-   "source": "Source : IBM, échantillon public Telco Customer Churn (7 043 clients, une photographie, montants en dollars US) ; calculs de l'auteur. Courbe calculée sur les clients partis pendant leur première année."
+   "source": "Source : IBM, échantillon public Telco Customer Churn (7 043 clients, une photographie, montants en dollars US) ; calculs de l'auteur. Pourcentages cumulés, calculés sur les clients partis pendant leur première année."
   },
   {
    "type": "table",
@@ -274,16 +274,16 @@
      "text": "Limites",
      "bold": true
     },
-    "Une seule photographie : 26,5 % de départs en un mois, c'est bien plus que chez un opérateur réel. Les taux servent à comparer les groupes, pas à prévoir.",
+    "Entreprise fictive de Californie (échantillon IBM). IBM parle tantôt d'un mois, tantôt d'un trimestre : les taux comparent des groupes, ce ne sont pas des taux mensuels.",
     "Liens observés, pas des causes : les contrôles écartent certaines explications (la facture, le mode de paiement seul), sans prouver les autres.",
-    "Échantillon public nord-américain, en dollars : la méthode se transpose à d'autres marchés, pas les chiffres.",
+    "La méthode se transpose à d'autres marchés, pas les chiffres. En prépayé, il n'y a pas de contrat à résilier : il faut d'abord définir le départ, par exemple 90 jours sans recharge.",
     "L'effet de chaque action est inconnu tant qu'il n'est pas mesuré par un test.",
     {
      "text": "Prochaines étapes",
      "bold": true
     },
-    "Cas 2 : classer les clients par risque pour savoir qui appeler en premier.",
-    "Cas 3 : mesurer l'effet des appels avec un groupe témoin."
+    "Cas 2 (publié) : qui appeler en premier.",
+    "Cas 3 (prévu) : concevoir un essai avec groupe témoin pour savoir si l'offre retient."
    ],
    "source": "Source : IBM, échantillon public Telco Customer Churn (7 043 clients, une photographie, montants en dollars US) ; calculs de l'auteur."
   }

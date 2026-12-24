@@ -52,7 +52,7 @@
     },
     {
      "h": "Choisir",
-     "t": "Règle fixée avant : XGBoost seulement s'il joint plus de partants, avec un intervalle au-dessus de zéro."
+     "t": "Règle fixée avant : garder la régression, plus simple, sauf net avantage de XGBoost. Vérification faite : les deux se valent."
     },
     {
      "h": "Tester",
@@ -234,14 +234,14 @@
      "bold": true
     },
     "Un score prévoit qui part, pas qui peut être retenu : certains clients partiront quoi qu'on leur dise.",
-    "Une seule photographie : en usage réel, le score se calcule sur les clients actifs à partir des données du mois précédent.",
-    "Échantillon public nord-américain, en dollars : la méthode se transpose à d'autres marchés, pas les chiffres.",
-    "La marge de XGBoost sur la régression logistique est faible : les deux modèles serviraient l'équipe.",
+    "Entreprise fictive de Californie (échantillon IBM). IBM parle tantôt d'un mois, tantôt d'un trimestre : les taux comparent des groupes, ce ne sont pas des taux mensuels.",
+    "En usage réel, le score se calcule sur les clients actifs. En prépayé, il n'y a pas de contrat à résilier : il faut d'abord définir le départ, par exemple 90 jours sans recharge.",
+    "XGBoost et une régression bien réglée se valent (80,6 % et 81,8 % de partants parmi les appelés).",
     {
      "text": "Prochaines étapes",
      "bold": true
     },
-    "Cas 3 : mesurer l'effet des appels grâce au groupe non appelé.",
+    "Cas 3 (prévu) : concevoir un essai avec groupe témoin pour savoir si l'offre retient. Un seul mois ne suffira pas.",
     "Ajouter au score les incidents réseau et les appels au support, s'ils sont disponibles."
    ],
    "source": "Source : IBM, échantillon public Telco Customer Churn (7 043 clients, une photographie, montants en dollars US) ; calculs de l'auteur."

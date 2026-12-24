@@ -23,10 +23,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import xgboost as xgb
+from scipy import stats
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import RepeatedStratifiedKFold, StratifiedKFold, train_test_split
-from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import SplineTransformer, StandardScaler
 
 ROOT = Path(__file__).resolve().parent.parent
 CASE = ROOT / "case_02_who_to_call_first"
@@ -82,6 +83,16 @@ def score_logistic(fitted, Xb):
     return model.predict_proba(scaler.transform(Xb))[:, 1]
 
 
+CURVES = ["tenure", "MonthlyCharges"]
+
+
+def logistic_with_curves(Xa, ya, Xb):
+    """Logistic regression where tenure and the bill may follow a curve, not a straight line."""
+    curve = SplineTransformer(n_knots=5).fit(Xa[CURVES])
+    wide = [np.hstack([part.drop(columns=CURVES).to_numpy(), curve.transform(part[CURVES])]) for part in (Xa, Xb)]
+    return score_logistic(fit_logistic(wide[0], ya), wide[1])
+
+
 def fit_xgboost(Xa, ya):
     # Fixed, modest settings: shallow trees, slow learning. No tuning on the test set.
     return xgb.XGBClassifier(n_estimators=300, max_depth=3, learning_rate=0.03,
@@ -125,6 +136,7 @@ results = []
 for fold, (a, b) in enumerate(cv.split(Xw, yw)):
     p_lr = score_logistic(fit_logistic(Xw.iloc[a], yw[a]), Xw.iloc[b])
     p_xg = score_xgboost(fit_xgboost(Xw.iloc[a], yw[a]), Xw.iloc[b])
+    p_curves = logistic_with_curves(Xw.iloc[a], yw[a], Xw.iloc[b])
     p_rule = rule_score(work[b])
     results.append({
         "fold": fold,
@@ -133,6 +145,7 @@ for fold, (a, b) in enumerate(cv.split(Xw, yw)):
         "caught_rule": caught(p_rule, yw[b]),
         "caught_logistic": caught(p_lr, yw[b]),
         "caught_xgboost": caught(p_xg, yw[b]),
+        "caught_logistic_curves": caught(p_curves, yw[b]),
         "caught_logistic_by_revenue": caught(p_lr * bill[work[b]], yw[b]),
     })
 cv_table = pd.DataFrame(results)
@@ -151,6 +164,22 @@ use_xgboost = gain_low > 0
 chosen = "XGBoost" if use_xgboost else "logistic regression"
 print(f"XGBoost minus logistic, share of leavers in the calls: {gain.mean():+.1%} "
       f"(95% interval {gain_low:+.1%} to {gain_high:+.1%}) -> keep {chosen}")
+
+# Check added after the first version: the 15 rounds share customers, so the interval above is
+# too narrow. Corrected interval (Nadeau and Bengio): the variance is raised by test size / train size.
+def corrected_interval(difference):
+    n = len(difference)
+    half = stats.t.ppf(0.975, n - 1) * np.sqrt(difference.var(ddof=1) * (1 / n + 0.2 / 0.8))
+    return difference.mean(), difference.mean() - half, difference.mean() + half
+
+
+checks = pd.DataFrame(
+    [("XGBoost minus logistic regression", *corrected_interval(gain)),
+     ("Logistic regression with curves minus XGBoost", *corrected_interval(cv_table["caught_logistic_curves"] - cv_table["caught_xgboost"]))],
+    columns=["comparison", "difference", "ci_low", "ci_high"])
+checks.to_csv(TAB / "model_choice_check.csv", index=False)
+print("\nCorrected intervals, share of leavers in the calls:")
+print(checks.round(3).to_string(index=False), "| with curves:", round(cv_table["caught_logistic_curves"].mean(), 3))
 
 gain_rule = cv_table["caught_logistic"] - cv_table["caught_rule"]
 print(f"Logistic minus case 1 rule: {gain_rule.mean():+.1%} "

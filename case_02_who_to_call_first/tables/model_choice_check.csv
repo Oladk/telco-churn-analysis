@@ -1,0 +1,3 @@
+comparison,difference,ci_low,ci_high
+XGBoost minus logistic regression,0.028333333333333335,-0.001551390869522551,0.05821805753618922
+Logistic regression with curves minus XGBoost,0.011666666666666655,-0.02720355642680348,0.05053688976013679

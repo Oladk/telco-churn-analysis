@@ -97,7 +97,7 @@ spec = {
          "steps": [
              {"h": "Mettre de côté", "t": "20 % des clients sont cachés dès le départ : ils servent au test final."},
              {"h": "Comparer", "t": f"Sur les 80 % restants, {len(gain)} tours de comparaison entre la règle, une régression logistique et XGBoost."},
-             {"h": "Choisir", "t": "Règle fixée avant : XGBoost seulement s'il joint plus de partants, avec un intervalle au-dessus de zéro."},
+             {"h": "Choisir", "t": "Règle fixée avant : garder la régression, plus simple, sauf net avantage de XGBoost. Vérification faite : les deux se valent."},
              {"h": "Tester", "t": "Le modèle choisi est jugé une seule fois sur les clients cachés.", "focus": True},
              {"h": "Vérifier", "t": "Un score de 0,6 veut-il dire 6 partants sur 10 ? Les annonces sont comparées à la réalité."}],
          "source": SRC},
@@ -146,11 +146,11 @@ spec = {
          "bullets": [
              {"text": "Limites", "bold": True},
              "Un score prévoit qui part, pas qui peut être retenu : certains clients partiront quoi qu'on leur dise.",
-             "Une seule photographie : en usage réel, le score se calcule sur les clients actifs à partir des données du mois précédent.",
-             "Échantillon public nord-américain, en dollars : la méthode se transpose à d'autres marchés, pas les chiffres.",
-             "La marge de XGBoost sur la régression logistique est faible : les deux modèles serviraient l'équipe.",
+             "Entreprise fictive de Californie (échantillon IBM). IBM parle tantôt d'un mois, tantôt d'un trimestre : les taux comparent des groupes, ce ne sont pas des taux mensuels.",
+             "En usage réel, le score se calcule sur les clients actifs. En prépayé, il n'y a pas de contrat à résilier : il faut d'abord définir le départ, par exemple 90 jours sans recharge.",
+             "XGBoost et une régression bien réglée se valent (80,6 % et 81,8 % de partants parmi les appelés).",
              {"text": "Prochaines étapes", "bold": True},
-             "Cas 3 : mesurer l'effet des appels grâce au groupe non appelé.",
+             "Cas 3 (prévu) : concevoir un essai avec groupe témoin pour savoir si l'offre retient. Un seul mois ne suffira pas.",
              "Ajouter au score les incidents réseau et les appels au support, s'ils sont disponibles."],
          "source": SRC},
     ],
@@ -202,7 +202,7 @@ build_memo(
         ("Si l'équipe le peut :", f"aller jusqu'à environ {LIMITE} appels, et comparer chaque mois les départs annoncés aux départs réels."),
         ("Mesurer l'effet :", f"étendre la liste à {CALLS * 5 // 4} clients et en tirer 1 sur 5 au hasard, sans appel. C'est la seule façon de savoir si les appels retiennent."),
     ],
-    base_and_limits=("Échantillon public IBM Telco : 7 043 clients, une photographie, montants en dollars US. Modèle choisi sur 80 % des "
+    base_and_limits=("Échantillon public IBM Telco : 7 043 clients, une photographie d'une entreprise fictive de Californie. Modèle choisi sur 80 % des "
                      "clients et jugé une fois sur les 20 % restants. Un score prévoit qui part, pas qui peut être retenu. Parmi les appelés, "
                      "partants et non partants se ressemblent : des données d'usage et d'incidents amélioreraient le score. "
                      f"Dans cet échantillon, la liste sert à vérifier le score : {num(deja_partis)} des {CALLS} sont déjà partis. "

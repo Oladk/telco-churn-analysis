@@ -44,7 +44,7 @@
 
 | Question | Answer |
 |---|---|
-| When do first-year leavers go? | Early. Churn is 62% in the first month, 32.5% at month 12. 49% of first-year leavers go within two months |
+| When do first-year leavers go? | Early. 37% of first-year leavers go after one month and 49% go within two months |
 | Is fiber churn about the service or the price? | Cannot be told apart. At equal contract, tenure, options and payment: 42% against 25% for DSL. For the same package, fiber costs about 25 USD more a month |
 | Do protection options go with staying? | Yes, at equal tenure. Month-to-month fiber, first year: 74% with no option, 64% with two |
 | Is electronic check a lever? | Mostly a marker. Gap of 28 points overall, 9 points at equal contract, service, tenure and options, 3 points among month-to-month fiber customers in their first year |
@@ -81,6 +81,6 @@ Run it from the repository root. It reads `data/raw/telco_churn_brut.csv` and re
 
 ## Limits
 
-- One snapshot: the source counts customers who left within the last month. 26.5% in one month is far above real operators, so the rates compare groups; they are not a forecast.
+- One snapshot, and an unclear window. IBM describes the departure window as a month in one place and a quarter in another. The rates compare groups. They are not monthly churn rates.
 - Association, not cause.
-- Public North American sample data, in US dollars. The method carries over to other markets; the numbers do not.
+- Sample data. An IBM sample about a fictional company in California, amounts in US dollars. The method carries over to other markets; the numbers do not. In a prepaid market there is no contract to cancel: "leaving" must first be defined, for example 90 days without a top-up.

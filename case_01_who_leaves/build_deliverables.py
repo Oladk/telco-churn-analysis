@@ -80,7 +80,7 @@ spec = {
          "right": {"heading": "Périmètre et sources", "bullets": [
              f"{num(customers)} clients, dont {num(churners)} partis ({pct(churners / customers, 1)})",
              "Contrat, ancienneté, services, options, mode de paiement, facture",
-             "Une photographie : sont comptés comme partis les clients sortis le dernier mois",
+             "Une photographie d'une entreprise fictive de Californie, fournie par IBM",
              "Taux comparés avec un intervalle de confiance à 95 %"]},
          "source": SRC},
         {"type": "chart", "title": "Le contrat sépare les clients : sans engagement, plus de quatre sur dix partent",
@@ -114,10 +114,10 @@ spec = {
                    "series": [{"name": "Part des départs de la 1re année déjà partis", "values": [round(x, 3) for x in (gone1, gone2, gone6)]}],
                    "highlight": ["À 2 mois"]},
          "heading": "Ce qu'il faut retenir",
-         "bullets": [f"{pct(w('churn rate of customers at this tenure (months)', 1))} des clients au premier mois partent : appeler au 3e mois, c'est trop tard.",
+         "bullets": ["Appeler au 3e mois, c'est trop tard : près de la moitié de ces départs ont déjà eu lieu.",
                      "Les options d'assistance et de sécurité vont avec le fait de rester, à ancienneté égale : à tester.",
                      f"Le chèque électronique est surtout un marqueur de profil : à profil égal, l'écart passe de {num((echeck.churn_rate - oth_all) * 100)} à {num((ech_eq - oth_eq) * 100)} points."],
-         "source": SRC + " Courbe calculée sur les clients partis pendant leur première année."},
+         "source": SRC + " Pourcentages cumulés, calculés sur les clients partis pendant leur première année."},
         {"type": "table", "title": "Quatre actions, à tester avant de les généraliser",
          "header": ["Action", "Pour qui", "Délai", "Indicateur de suivi"],
          "colW": [4.4, 1.7, 1.0, 1.9],
@@ -130,13 +130,13 @@ spec = {
         {"type": "bullets", "title": "Limites de l'étude et prochaines étapes",
          "bullets": [
              {"text": "Limites", "bold": True},
-             f"Une seule photographie : {pct(churners / customers, 1)} de départs en un mois, c'est bien plus que chez un opérateur réel. Les taux servent à comparer les groupes, pas à prévoir.",
+             "Entreprise fictive de Californie (échantillon IBM). IBM parle tantôt d'un mois, tantôt d'un trimestre : les taux comparent des groupes, ce ne sont pas des taux mensuels.",
              "Liens observés, pas des causes : les contrôles écartent certaines explications (la facture, le mode de paiement seul), sans prouver les autres.",
-             "Échantillon public nord-américain, en dollars : la méthode se transpose à d'autres marchés, pas les chiffres.",
+             "La méthode se transpose à d'autres marchés, pas les chiffres. En prépayé, il n'y a pas de contrat à résilier : il faut d'abord définir le départ, par exemple 90 jours sans recharge.",
              "L'effet de chaque action est inconnu tant qu'il n'est pas mesuré par un test.",
              {"text": "Prochaines étapes", "bold": True},
-             "Cas 2 : classer les clients par risque pour savoir qui appeler en premier.",
-             "Cas 3 : mesurer l'effet des appels avec un groupe témoin."],
+             "Cas 2 (publié) : qui appeler en premier.",
+             "Cas 3 (prévu) : concevoir un essai avec groupe témoin pour savoir si l'offre retient."],
          "source": SRC},
     ],
 }
@@ -189,9 +189,9 @@ build_memo(
          "du groupe 3\u00a0; l'autre moitié sert de témoin pour mesurer l'effet."),
         ("Chercher la cause de la fibre :", "incidents et débits par client, et une question sur le motif de départ à la résiliation."),
     ],
-    base_and_limits=(f"Échantillon public IBM Telco : {num(customers)} clients, une photographie, montants en dollars US. Sont comptés comme "
-                     f"partis les clients sortis le dernier mois ({pct(churners / customers, 1)}, bien plus que chez un opérateur réel) : "
-                     "les taux servent à comparer les groupes. Liens observés, pas des causes ; l'effet des actions reste à mesurer par un test. "
+    base_and_limits=(f"Échantillon public IBM Telco : {num(customers)} clients, une photographie, montants en dollars US, entreprise fictive de Californie. "
+                     "IBM parle tantôt d'un mois, tantôt d'un trimestre : les taux comparent des groupes, ce ne sont pas des taux mensuels. "
+                     "En prépayé, il faut d'abord définir le départ. Liens observés, pas des causes ; l'effet des actions reste à mesurer par un test. "
                      f"Ne pas dépenser de budget de rétention sur les contrats d'un et deux ans ({pct(long_term_rate, 1)} de départs). "
                      "Analyse et code : github.com/Oladk/telco-churn-analysis."),
 )
