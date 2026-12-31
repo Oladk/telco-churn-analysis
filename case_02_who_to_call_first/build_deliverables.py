@@ -86,12 +86,12 @@ spec = {
          "subtitle": "Score de départ construit, vérifié sur des clients mis de côté, et comparé à la règle simple du diagnostic",
          "note": "Étude personnelle sur données publiques, réalisée comme une mission de conseil fictive. "
                  "Ronald Oladé Dossou-Kohi, décembre 2026."},
-        {"type": "stats", "title": "Quatre chiffres résument le résultat",
+        {"type": "stats", "title": "Le score joint plus de clients sur le départ que la règle simple",
          "stats": [
-             {"value": num(model_500), "label": f"clients partants joints en {CALLS} appels avec le score, contre {num(rule_500)} avec la règle simple", "tone": "focus"},
-             {"value": pct(t_model.share_leavers), "label": f"des 100 appels test joignent un partant (intervalle {pct(ic_model[0])} à {pct(ic_model[1])}), contre {pct(t_rule.share_leavers)} pour la règle", "tone": "focus"},
-             {"value": f"+{num(gain.mean() * 100)} pts", "label": f"d'avance moyenne sur la règle, avec {wins} tours de comparaison gagnés sur {len(gain)}", "tone": "nuit"},
-             {"value": num(predicted), "label": f"départs annoncés par le score pour les {CALLS} appels\u00a0; il y en a eu {num(model_500)}", "tone": "nuit"},
+             {"value": num(model_500), "label": f"clients sur le départ joints en {CALLS} appels avec le score, contre {num(rule_500)} avec la règle simple", "tone": "bon"},
+             {"value": pct(t_model.share_leavers), "label": f"des 100 appels du test final joignent un client sur le départ, contre {pct(t_rule.share_leavers)} avec la règle simple", "tone": "bon"},
+             {"value": f"+{num(gain.mean() * 100)}", "label": f"clients sur le départ de plus pour 100 appels, en moyenne. Le score gagne {wins} comparaisons sur {len(gain)}", "tone": "bon"},
+             {"value": num(predicted), "label": f"départs annoncés par le score sur ces {CALLS} appels. Il y en a eu {num(model_500)} : l'annonce s'est vérifiée", "tone": "nuit"},
          ],
          "takeaway": f"Le score fait mieux que la règle, avec une marge nette mais modeste. Il permet aussi de prévoir la charge : "
                      f"ce qu'il annonce se vérifie."},
